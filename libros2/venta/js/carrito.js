@@ -1,526 +1,368 @@
-const API = "https://localhost:44367/api/carrito";
-const APIV = "https://localhost:44367/api/ventas";
-const APILI = "https://localhost:44367/api/libro";
+/* =====================================================================
+   carrito.js  —  Carrito y pago generados del lado del cliente
+   Se usa en carrito.html (lista editable) y en pago.html (resumen).
+   - Los datos llegan por fetch (asíncrono)
+   - Cantidades, subtotales y total se actualizan al instante, sin recargar
+   ===================================================================== */
 
-// OBTENER USUARIO
-function obtenerUsuario() {
-  return JSON.parse(localStorage.getItem("usuario"));
+let itemsCarrito = [];                 // estado local del carrito
+const temporizadoresCantidad = {};     // agrupa clics rápidos en +/- en una sola petición
+const MAX_POR_LIBRO = 5;
+
+/* ======================= CARGA ======================= */
+async function obtenerCarrito() {
+  const usuario = App.usuario();
+  const delServidor = await App.api(`/carrito/usuario/${usuario.id}`) || [];
+  // Se aplican las operaciones hechas sin conexión que aún no se sincronizan
+  itemsCarrito = await App.aplicarPendientesCarrito(delServidor);
+  return itemsCarrito;
 }
 
-function verificarSesion() {
-  const token = localStorage.getItem("token");
+const esTemporal = id => String(id).startsWith("tmp-");
 
-  if (!token) {
-    alert("Debes iniciar sesión");
-    window.location.href = "/login.html";
+/* Guarda en la cola local un cambio hecho sin conexión */
+async function guardarCambioSinConexion(item, tipo) {
+  const usuarioId = App.usuario().id;
+
+  if (esTemporal(item.Id)) {
+    // El renglón aún no existe en el servidor: se reemplaza su operación "agregar"
+    await LocalDB.eliminarPendientesSi(usuarioId, op => op.tipo === "agregarCarrito" && op.libroId === item.LibroId);
+    if (tipo === "cantidad") {
+      await App.encolar({ tipo: "agregarCarrito", libroId: item.LibroId, cantidad: item.Cantidad,
+                          precio: item.Precio, titulo: item.Titulo, imagen: item.Imagen });
+    }
+  } else if (tipo === "cantidad") {
+    // Solo cuenta la última cantidad elegida
+    await LocalDB.eliminarPendientesSi(usuarioId, op => op.tipo === "cantidadCarrito" && op.itemId === item.Id);
+    await App.encolar({ tipo: "cantidadCarrito", itemId: item.Id, libroId: item.LibroId,
+                        cantidad: item.Cantidad, precio: item.Precio });
+  } else {
+    await LocalDB.eliminarPendientesSi(usuarioId, op => op.itemId === item.Id ||
+                                       (op.tipo === "agregarCarrito" && op.libroId === item.LibroId));
+    await App.encolar({ tipo: "eliminarCarrito", itemId: item.Id, libroId: item.LibroId });
   }
+  App.actualizarIndicador();
 }
 
-const adminBtn = document.getElementById("adminBtn");
+const calcularTotal = () => itemsCarrito.reduce((s, i) => s + i.Precio * i.Cantidad, 0);
+const contarPiezas  = () => itemsCarrito.reduce((s, i) => s + i.Cantidad, 0);
 
-const usuario = obtenerUsuario();
-if (usuario.rol === "admin") {
-  adminBtn.innerHTML = `<li class="nav-item"><a class="nav-link" href="altaLibro.html">Alta Libro</a></li>`;
-}
-
-// CARGAR CARRITO
+/* ==================== VISTA: carrito.html ==================== */
 async function cargarCarrito() {
-
-  const usuario = obtenerUsuario();
-
-  const token = localStorage.getItem("token");
+  const lista = document.getElementById("listaCarrito");
+  if (!lista) return;
+  App.skeleton(lista, 3, "", true);
 
   try {
-    const response = await fetch(`${API}/usuario/${usuario.id}`, {
-      headers: {
-        "Authorization": `Bearer ${token}`
-      }
-    });
-
-    if (!response.ok) {
-      alert("Sesión expirada, inicia sesión nuevamente");
-      window.location.href = "./login.html";
-      return;
-    }
-
-    const data = await response.json();
-
-    const lista = document.getElementById("listaCarrito");
-    const totalDiv = document.getElementById("totalCarrito");
-
-    if (!lista || !totalDiv) return;
-
-    lista.innerHTML = "";
-    let total = 0;
-
-    data.forEach(item => {
-      total += item.Precio * item.Cantidad;
-      id = item.LibroId;
-
-      const div = document.createElement("div");
-      div.className = "card p-2 mb-2";
-
-      div.innerHTML = `
-        <div class="d-flex justify-content-between align-items-center">
-          <div class="row justify-content-start">
-            <div class="col-6">
-              <img src="imagenes/${item.Imagen}" width="80">
-            </div>
-            <div class="col-6">
-              <strong>${item.Titulo}</strong><br>
-              <span>$${item.Precio}</span><br>
-              <input type="number" 
-                id="cantidad-${item.Id}" 
-                style="width:70px;"
-                value="${item.Cantidad}"
-                min="1"
-                max="5"
-                onchange="actualizarCantidad(${item.Id})">
-              </div>
-            </row>
-          </div>
-
-          <button class="btn btn-danger btn-sm"
-            onclick="eliminarItem(${item.Id})">
-            Eliminar
-          </button>
-        </div>
-      `;
-
-      lista.appendChild(div);
-    });
-
-    totalDiv.innerText = "$" + total;
-    return {Id: id}
-
+    await obtenerCarrito();
+    renderCarrito();
   } catch (error) {
     console.error("Error al cargar carrito:", error);
+    lista.replaceChildren(
+      App.el("div", { class: "carrito-vacio" }, [
+        App.el("h3", { text: "No pudimos cargar tu carrito" }),
+        App.el("button", { class: "btn-explorar-libros", onclick: cargarCarrito },
+          [App.icono("arrow-clockwise"), " Reintentar"])
+      ])
+    );
   }
 }
 
-// ACTUALIZAR CANTIDAD DE PRODUCTO
-async function actualizarCantidad(id) {
-  const usuario = obtenerUsuario();
-  const token = localStorage.getItem("token");
-  
-  const input = document.getElementById(`cantidad-${id}`);
-  const cantidad = Number(input.value);
+function renderCarrito() {
+  const lista = document.getElementById("listaCarrito");
+  if (itemsCarrito.length === 0) {
+    lista.replaceChildren(crearCarritoVacio());
+  } else {
+    lista.replaceChildren(...itemsCarrito.map(crearItemCarrito));
+  }
+  actualizarResumen();
+}
 
-  if (!cantidad || cantidad <= 0 || cantidad > 5) {
-    alert("Cantidad inválida");
+function crearCarritoVacio() {
+  return App.el("div", { class: "carrito-vacio" }, [
+    App.el("div", { class: "carrito-vacio-icono" }, App.icono("bag")),
+    App.el("h3", { text: "Tu carrito está vacío" }),
+    App.el("p", { text: "Todavía no has agregado libros. Descubre nuevas historias y comienza tu próxima aventura." }),
+    App.el("a", { href: "catalogo.html", class: "btn-explorar-libros" }, [App.icono("book"), " Explorar catálogo"])
+  ]);
+}
+
+function crearItemCarrito(item) {
+  const input = App.el("input", {
+    type: "number", min: 1, max: MAX_POR_LIBRO, value: item.Cantidad,
+    "aria-label": `Cantidad de ${item.Titulo}`,
+    onchange: e => cambiarCantidad(item.Id, Number(e.target.value))
+  });
+
+  return App.el("div", { class: "carrito-item", dataset: { item: item.Id } }, [
+    App.portada(item.Imagen, item.Titulo),
+    App.el("div", { class: "carrito-info" }, [
+      App.el("h4", { text: item.Titulo }),
+      item.pendiente
+        ? App.el("span", { class: "badge rounded-pill mb-2", style: "background:#FFF3D6;color:#8A6312",
+                           title: "Se hizo sin conexión; se enviará al servidor al recuperar internet" },
+            [App.icono("cloud-arrow-up"), " Pendiente de sincronizar"])
+        : null,
+      App.el("p", { text: `Precio unitario: ${App.moneda(item.Precio)}` }),
+      App.el("div", { class: "cantidad-control" }, [
+        App.el("button", { type: "button", "aria-label": "Disminuir",
+          onclick: () => cambiarCantidad(item.Id, item.Cantidad - 1) }, "−"),
+        input,
+        App.el("button", { type: "button", "aria-label": "Aumentar",
+          onclick: () => cambiarCantidad(item.Id, item.Cantidad + 1) }, "+")
+      ])
+    ]),
+    App.el("div", { class: "text-end" }, [
+      App.el("div", { class: "subtotal", "data-subtotal": "", text: App.moneda(item.Precio * item.Cantidad) }),
+      App.el("button", { type: "button", class: "btn-eliminar mt-2",
+        onclick: e => eliminarItem(item.Id, e.currentTarget.closest(".carrito-item")) },
+        [App.icono("trash"), " Eliminar"])
+    ])
+  ]);
+}
+
+/* Actualiza total, contador, badge y botón de compra */
+function actualizarResumen() {
+  const totalDiv = document.getElementById("totalCarrito");
+  if (totalDiv) totalDiv.textContent = App.moneda(calcularTotal());
+
+  const detalle = document.querySelector(".resumen-detalle");
+  if (detalle) {
+    let cuenta = detalle.querySelector("[data-cuenta]");
+    if (!cuenta) { cuenta = App.el("strong", { "data-cuenta": "" }); detalle.append(cuenta); }
+    cuenta.textContent = contarPiezas();
+  }
+
+  const btn = document.getElementById("btnRealizarCompra");
+  if (btn) {
+    const vacio = itemsCarrito.length === 0;
+    btn.setAttribute("aria-disabled", String(vacio));
+    btn.style.pointerEvents = vacio ? "none" : "";
+    btn.style.opacity = vacio ? "0.5" : "";
+  }
+
+  App.actualizarBadge(contarPiezas());
+}
+
+/* ---------- CAMBIAR CANTIDAD (actualización optimista) ---------- */
+function cambiarCantidad(id, cantidad) {
+  const item = itemsCarrito.find(i => i.Id === id);
+  const fila = document.querySelector(`[data-item="${id}"]`);
+  if (!item || !fila) return;
+
+  const input = fila.querySelector("input");
+  if (!Number.isInteger(cantidad) || cantidad < 1 || cantidad > MAX_POR_LIBRO) {
+    App.toast(`La cantidad debe estar entre 1 y ${MAX_POR_LIBRO}`, "error");
+    input.value = item.Cantidad;
     return;
   }
 
-  precio = 0
-  try {
-    await fetch(`${API}/${id}`, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${token}`
-      },
-      body: JSON.stringify({
-        UserId: usuario.id,
-        LibroId: id,
-        Cantidad: cantidad,
-        Precio: precio
-      })
-    });
+  const anterior = item.Cantidad;
+  item.Cantidad = cantidad;
 
-    alert("Cantidad actualizada");
+  // 1) La interfaz cambia de inmediato
+  input.value = cantidad;
+  fila.querySelector("[data-subtotal]").textContent = App.moneda(item.Precio * cantidad);
+  actualizarResumen();
 
-  } catch (error) {
-    console.error("Error:", error);
-  }
+  // 2) Se guarda en el servidor (agrupando clics rápidos)
+  clearTimeout(temporizadoresCantidad[id]);
+  temporizadoresCantidad[id] = setTimeout(async () => {
+    try {
+      // Si el renglón tiene cambios sin sincronizar, se respeta el orden de la cola
+      if (!navigator.onLine || esTemporal(id) || item.pendiente) {
+        await guardarCambioSinConexion(item, "cantidad");
+        App.toast("Sin conexión: el cambio se guardará al recuperar internet");
+        return;
+      }
+      await App.api(`/carrito/${id}`, {
+        method: "PUT",
+        body: { UserId: item.UserId, LibroId: item.LibroId, Cantidad: item.Cantidad, Precio: item.Precio }
+      });
+    } catch (error) {
+      console.error("Error al actualizar cantidad:", error);
+      if (error.sinConexion) {
+        await guardarCambioSinConexion(item, "cantidad");
+        App.toast("Sin conexión: el cambio se guardará al recuperar internet");
+        return;
+      }
+      item.Cantidad = anterior;                     // se revierte si falla
+      input.value = anterior;
+      fila.querySelector("[data-subtotal]").textContent = App.moneda(item.Precio * anterior);
+      actualizarResumen();
+      App.toast("No se pudo actualizar la cantidad", "error");
+    }
+  }, 400);
 }
 
-// ELIMINAR PRODUCTO
-async function eliminarItem(id) {
-  const token = localStorage.getItem("token");
-
+/* ---------- ELIMINAR PRODUCTO ---------- */
+async function eliminarItem(id, fila) {
+  const item = itemsCarrito.find(i => i.Id === id);
   try {
-    await fetch(`${API}/${id}`, {
-      method: "DELETE",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${token}`
-      },
-    });
-
-    cargarCarrito();
-
+    if (!navigator.onLine || esTemporal(id) || item?.pendiente) {
+      await guardarCambioSinConexion(item, "eliminar");
+    } else {
+      try {
+        await App.api(`/carrito/${id}`, { method: "DELETE" });
+      } catch (error) {
+        if (!error.sinConexion) throw error;
+        await guardarCambioSinConexion(item, "eliminar");
+      }
+    }
+    itemsCarrito = itemsCarrito.filter(i => i.Id !== id);
+    await App.quitarConAnimacion(fila);
+    if (itemsCarrito.length === 0) renderCarrito(); else actualizarResumen();
+    App.toast("Producto eliminado del carrito", "ok");
   } catch (error) {
     console.error("Error al eliminar:", error);
+    App.toast("No se pudo eliminar el producto", "error");
   }
 }
 
-// CARGAR RESUMEN (para pago.html)
-// async function cargarResumen() {
-//    try {
-//     const usuario = obtenerUsuario();
-//     const token = localStorage.getItem("token");
- 
-//     const res = await fetch(`${API}/usuario/${usuario.id}`, {
-//       headers: {
-//         "Authorization": `Bearer ${token}` //token
-//       }
-//     });
-
-//     const data = await res.json();
-
-//     const contenedor = document.getElementById("resumenPedido");
-//     const totalDiv = document.getElementById("totalPedido");
-
-//     if (!contenedor || !totalDiv) return;
-
-//     contenedor.innerHTML = "";
-//     let total = 0;
-
-//     data.forEach(item => {
-//       total += item.Precio * item.Cantidad;
-//       let id = [];
-//       let cantidad = [];
-
-//       contenedor.innerHTML += `
-//         <p>${item.Titulo} x${item.Cantidad} - $${item.Precio}</p>
-//       `;
-//       id.push(item.LibroId);
-//       cantidad.push(item.Cantidad);
-//     });
-
-//     totalDiv.innerHTML = `<strong>Total: $${total}</strong>`;
-
-//     for (let item of data) {
-//       await actualizarStock(item.LibroId, item.Cantidad);
-//     }
-
-//     return {
-//       total: total,
-//       cantidad: cantidad
-//     };
-    
-//   } catch (error) {
-//     console.error("Error al cargar resumen:", error);
-//   }
-
-// }
+/* ==================== VISTA: pago.html ==================== */
 async function cargarResumen() {
+  const contenedor = document.getElementById("resumenPedido");
+  const totalDiv = document.getElementById("totalPedido");
+  if (!contenedor || !totalDiv) return null;
+
+  App.skeleton(contenedor, 2, "", true);
   try {
-    const usuario = obtenerUsuario();
-    const token = localStorage.getItem("token");
+    await obtenerCarrito();
 
-    const res = await fetch(`${API}/usuario/${usuario.id}`, {
-      headers: {
-        "Authorization": `Bearer ${token}`
-      }
-    });
+    if (itemsCarrito.length === 0) {
+      contenedor.replaceChildren(
+        App.el("p", { class: "text-muted" }, ["Tu carrito está vacío. ",
+          App.el("a", { href: "catalogo.html", text: "Ir al catálogo" })])
+      );
+    } else {
+      contenedor.replaceChildren(...itemsCarrito.map(item =>
+        App.el("div", { class: "d-flex align-items-center gap-3 mb-3" }, [
+          Object.assign(App.portada(item.Imagen, item.Titulo), { width: 50, style: "height:70px;object-fit:contain" }),
+          App.el("div", { class: "flex-grow-1" }, [
+            App.el("strong", { class: "d-block", text: item.Titulo }),
+            App.el("small", { class: "text-muted", text: `${item.Cantidad} × ${App.moneda(item.Precio)}` })
+          ]),
+          App.el("span", { text: App.moneda(item.Precio * item.Cantidad) })
+        ])
+      ));
+    }
 
-    const data = await res.json();
-
-    const contenedor = document.getElementById("resumenPedido");
-    const totalDiv = document.getElementById("totalPedido");
-
-    if (!contenedor || !totalDiv) return;
-
-    contenedor.innerHTML = "";
-    let total = 0;
-
-    // solo UI
-    data.forEach(item => {
-      total += item.Precio * item.Cantidad;
-
-      contenedor.innerHTML += `
-        <p>${item.Titulo} x${item.Cantidad} - $${item.Precio}</p>
-      `;
-    });
-
-    totalDiv.innerHTML = `<strong>Total: $${total}</strong>`;
-
-    // solo retorno de datos
-    return {
-      total,
-      items: data
-    };
-
+    // pagoUI.js observa este texto para habilitar/deshabilitar el botón
+    totalDiv.textContent = App.moneda(calcularTotal());
+    App.actualizarBadge(contarPiezas());
+    return { total: calcularTotal(), items: itemsCarrito };
   } catch (error) {
     console.error("Error al cargar resumen:", error);
-  }
-}
-
-//ID PARA COMPRA
-function generarIdCompra() {
-  const usuario = obtenerUsuario();
-  const hoy = new Date();
-  const yyyy = hoy.getFullYear().toString();
-  const mm = (hoy.getMonth() + 1).toString().padStart(2, "0");
-  const dd = hoy.getDate().toString().padStart(2, "0");
-
-  return parseInt(yyyy + mm + dd + usuario.id); 
-}
-
-// REALIZAR COMPRA (BACKEND)
-async function procesarCompra() {
-  const usuario = obtenerUsuario();
-  const token = localStorage.getItem("token");
-  const compraId = generarIdCompra();
-
-  try {  
-    const resultado = await cargarResumen();
-    const total = resultado.total;
-
-    const nombre = document.getElementById("nombreCliente")?.value;
-    const direccion = document.getElementById("direccionCliente")?.value;
-    const tarjeta = document.getElementById("tarjetaCliente")?.value;
-    const cvv = document.getElementById("cvvCliente")?.value;
-
-    if (!nombre || !direccion || !tarjeta || !cvv) {
-      alert("Completa todos los campos");
-      return;
-    }
-
-    const res = await fetch(`${APIV}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${token}`
-      },
-      body: JSON.stringify({
-        CompraId: compraId,
-        UserId: usuario.id,
-        Total: total
-      })
-    });
-
-
-    const data = await res.json();
-    // mostrar éxito
-    const pantalla = document.getElementById("pantallaExito");
-    const orden = document.getElementById("ordenGenerada");
-
-    if (pantalla && orden) {
-      orden.innerText = "Orden #" + data.CarritoId;
-      pantalla.style.display = "flex";
-    }
-
-  } catch (error) {
-    console.error("Error al pagar:", error);
-  }
-
-}
-
-// VACIAR CARRITO COMPRA (BACKEND)
-async function vaciarCarrito() {
-  const usuario = obtenerUsuario();
-  const token = localStorage.getItem("token");
-
-  if (!usuario || !usuario.id) {
-    alert("Usuario no válido");
-    return;
-  }
-
-  try {
-    // Llamamos a la API que elimina todos los items del carrito de este usuario
-    const res = await fetch(`${API}/usuario/${usuario.id}`, {
-      method: "DELETE",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${token}`
-      },
-    });
-      
-    if (!res.ok) throw new Error("No se pudo vaciar el carrito");
-
-    await cargarCarrito();
-    alert("Carrito vaciado ✅ y los registros se movieron al historial automáticamente");
-  } catch (error) {
-    console.error("Error al vaciar carrito:", error);
-    alert("No se pudo vaciar el carrito");
-  }
-}
-
-//OBTENER DATOS DE API LIBRO
-async function ObtenDatosL(id) {
-  try {
-    const token = localStorage.getItem("token");
-
-    const response = await fetch(`https://localhost:44367/api/libro/${id}`, {
-      headers: {
-        "Authorization": `Bearer ${token}`
-      }
-    });
-
-    // VALIDACIÓN CLAVE
-    if (!response.ok) {
-      console.error("Error HTTP:", response.status);
-      return null;
-    }
-
-    const data = await response.json();
-
-    if (!data) {
-      console.error("Respuesta vacía");
-      return null;
-    }
-
-    return data;
-
-  } catch (error) {
-    console.error("Error en ObtenDatosL:", error);
+    contenedor.replaceChildren(App.el("p", { class: "text-danger", text: "No se pudo cargar el resumen." }));
     return null;
   }
 }
 
-// ACTUALIZAR STOCK (BACKEND)
-// async function actualizarStock(id) {
-//   const token = localStorage.getItem("token");
-//   const libro = await ObtenDatosL(id);
-//   const resul = await ObtenDatosL();
-//   const stock = resul.Stock;
+/* ---------- VALIDACIÓN DEL FORMULARIO DE PAGO ---------- */
+function validarPago() {
+  const reglas = [
+    ["nombreCliente", "errorNombre", v => v.length >= 3, "Escribe el nombre del titular"],
+    ["direccionCliente", "errorDireccion", v => v.length >= 5, "Escribe una dirección válida"],
+    ["tarjetaCliente", "errorTarjeta", v => /^\d{13,19}$/.test(v), "La tarjeta debe tener entre 13 y 19 dígitos"],
+    ["cvvCliente", "errorCvv", v => /^\d{3,4}$/.test(v), "El CVV debe tener 3 o 4 dígitos"]
+  ];
+  let valido = true;
+  for (const [idInput, idError, ok, mensaje] of reglas) {
+    const valor = (document.getElementById(idInput)?.value || "").trim();
+    const error = document.getElementById(idError);
+    const correcto = ok(valor);
+    if (error) error.textContent = correcto ? "" : mensaje;   // pagoUI.js marca el campo en rojo
+    if (!correcto) valido = false;
+  }
+  return valido;
+}
 
-//   // VALIDACIÓN 
-//   if (!libro) {
-//     console.error("Libro no válido");
-//     return;
-//   }
+// Número de compra único: segundos desde 1970 (cabe en un int de SQL hasta 2038).
+// El formato anterior (fecha + usuario) se repetía si el usuario compraba dos veces el mismo día.
+function generarIdCompra() {
+  return Math.floor(Date.now() / 1000);
+}
 
-//   console.log("Libro:", libro);
-
-//   // ya es seguro
-//   const libroId = libro.Id;
-
-
-//   const resultado = await cargarResumen();
-//   const cantidad = resultado.cantidad;
-
-
-//   console.log(stock, cantidad)
-
-//   if (!cantidad || cantidad <= 0 || cantidad > 5) {
-//     alert("Cantidad inválida");
-//     return;
-//   }
-
-//   Nstock= stock - cantidad;
-//   console.log(Nstock)
-
-//   if (id == 0) {
-//     alert("No hay id");
-//     return;
-//   }
-//   try {
-//     await fetch(`${APILI}/${id}`, {
-//       method: "PUT",
-//       headers: {
-//         "Content-Type": "application/json",
-//         "Authorization": `Bearer ${token}`
-//       },
-//       body: JSON.stringify({
-//         Titulo: null,
-//         Autor: null,
-//         Precio: null,
-//         Stock: Nstock,
-//         Imagen: null,
-//       })
-//     });
-
-//     alert("Cantidad actualizada");
-
-//   } catch (error) {
-//     console.error("Error:", error);
-//   }
-// }
 async function actualizarStock(libroId, cantidad) {
-  const token = localStorage.getItem("token");
-
-  const libro = await ObtenDatosL(libroId);
-
+  const libro = await App.api(`/libro/${libroId}`);
   if (!libro) return;
-
-  const nuevoStock = libro.Stock - cantidad;
-
-  await fetch(`${APILI}/${libroId}`, {
+  await App.api(`/libro/${libroId}`, {
     method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": `Bearer ${token}`
-    },
-    body: JSON.stringify({
-      Titulo: libro.Titulo,
-      Autor: libro.Autor,
-      Precio: libro.Precio,
-      Stock: nuevoStock,
-      Imagen: libro.Imagen
-    })
+    body: { ...libro, Stock: Math.max(0, libro.Stock - cantidad) }
   });
 }
 
-async function procesarStock(items) {
-  for (let item of items) {
-    await actualizarStock(item.LibroId, item.Cantidad);
+/* ---------- FLUJO COMPLETO DE COMPRA ---------- */
+async function realizarCompra() {
+  if (!validarPago()) {
+    App.toast("Revisa los datos del formulario", "error");
+    return;
+  }
+
+  // Pagar requiere conexión: primero se envían las operaciones pendientes
+  if (!navigator.onLine) {
+    App.toast("Necesitas conexión a internet para completar el pago", "error");
+    return;
+  }
+  const sync = await App.sincronizar();
+  if (sync.pendientes > 0) {
+    App.toast("Aún hay cambios del carrito sin sincronizar. Intenta de nuevo en un momento.", "error");
+    return;
+  }
+
+  const boton = document.getElementById("btnConfirmarCompra");
+  const contenidoBoton = boton ? [...boton.childNodes] : [];
+  if (boton) {
+    boton.disabled = true;
+    boton.replaceChildren(App.el("span", { class: "spinner-border spinner-border-sm" }), " Procesando…");
+  }
+
+  try {
+    const resumen = await cargarResumen();
+    if (!resumen || resumen.items.length === 0) {
+      App.toast("Tu carrito está vacío", "error");
+      return;
+    }
+
+    const usuario = App.usuario();
+    const compraId = generarIdCompra();
+
+    // 1. Registrar venta
+    await App.api("/ventas", { method: "POST", body: { CompraId: compraId, UserId: usuario.id, Total: resumen.total } });
+    // 2. Descontar stock
+    for (const item of resumen.items) await actualizarStock(item.LibroId, item.Cantidad);
+    // 3. Vaciar carrito (el trigger lo mueve al historial)
+    await App.api(`/carrito/usuario/${usuario.id}?compraId=${compraId}`, { method: "DELETE" });
+
+    App.actualizarBadge(0);
+    const pantalla = document.getElementById("pantallaExito");
+    const orden = document.getElementById("ordenGenerada");
+    if (orden) orden.textContent = `Orden #${compraId} · Total ${App.moneda(resumen.total)}`;
+    window.Notificaciones?.compraRealizada(compraId, resumen.total);
+    window.Dispositivo?.vibrar([120, 60, 120]);
+    if (pantalla) pantalla.style.display = "flex";
+    else App.toast("Compra realizada correctamente", "ok");
+  } catch (error) {
+    console.error("Error al pagar:", error);
+    App.toast("No se pudo completar la compra", "error");
+  } finally {
+    if (boton) { boton.replaceChildren(...contenidoBoton); boton.disabled = false; }
   }
 }
 
-// CERRAR ÉXITO
-async function cerrarExito() {
-  window.location.href = "catalogo.html";
+function cerrarExito() {
+  window.location.href = "historial.html";
 }
 
-async function realizarCompra() {
-  const resultado = await cargarResumen();
-
-  if (!resultado || !resultado.items) return;
-
-  await procesarCompra(resultado.total);   // 1. registrar venta
-  await procesarStock(resultado.items);    // 2. descontar stock
-  await vaciarCarrito();                   // 3. limpiar carrito
-
-  alert("Compra realizada correctamente");
-}
-
-// AUTO INICIO SEGÚN PÁGINA
-document.addEventListener("DOMContentLoaded", () => {
-  verificarSesion();
-  cargarCarrito();   // carrito.html
-  cargarResumen();   // pago.html
+/* ---------- INICIO SEGÚN LA PÁGINA ---------- */
+// Después de sincronizar se recargan los datos con los Id reales del servidor
+window.addEventListener("fantasy:sincronizado", () => {
+  if (document.getElementById("listaCarrito")) cargarCarrito();
+  if (document.getElementById("resumenPedido")) cargarResumen();
 });
 
-
-
-
-// VERSION IA ==========================================================================================================
-
-document.getElementById("listaCarrito").innerHTML = `
-
-    <div class="carrito-vacio">
-
-        <div class="carrito-vacio-icono">
-
-            <i class="bi bi-bag"></i>
-
-        </div>
-
-        <h3>Tu carrito está vacío</h3>
-
-        <p>
-
-            Todavía no has agregado libros a tu carrito.
-            Descubre nuevas historias y comienza
-            tu próxima aventura.
-
-        </p>
-
-        <a href="catalogo.html"
-           class="btn-explorar-libros">
-
-            <i class="bi bi-book"></i>
-
-            Explorar catálogo
-
-        </a>
-
-    </div>
-
-`;
-
-document.getElementById("totalCarrito").textContent = "$0.00";
-
+document.addEventListener("DOMContentLoaded", () => {
+  if (!App.requiereSesion()) return;
+  if (document.getElementById("listaCarrito")) cargarCarrito();   // carrito.html
+  if (document.getElementById("resumenPedido")) cargarResumen();  // pago.html
+});

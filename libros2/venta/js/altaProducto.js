@@ -1,92 +1,90 @@
-const APILI = "https://localhost:44367/api/libro";
+/* =====================================================================
+   altaProducto.js  —  Alta de libros con subida de portada
+   Flujo:
+     1) Se sube la imagen al servidor  -> POST /api/libro/imagen (FormData)
+     2) El servidor la guarda en /uploads y responde con su ruta
+     3) Se registra el libro con esa ruta -> POST /api/libro (JSON)
+   La vista previa la maneja vistaPreviaLibro.js
+   ===================================================================== */
 
-function obtenerUsuario() {
-  return JSON.parse(localStorage.getItem("usuario"));
+const MAX_BYTES_IMAGEN = 3 * 1024 * 1024;
+
+// La subida (POST /api/libro/imagen) está en core.js -> App.subirImagen()
+const subirPortada = archivo => App.subirImagen(archivo);
+
+function validarFormularioLibro({ titulo, autor, precio, stock }, archivo) {
+  if (!titulo) return "Escribe el título del libro";
+  if (!autor) return "Escribe el nombre del autor";
+  if (!Number.isFinite(precio) || precio <= 0) return "El precio debe ser mayor a 0";
+  if (!Number.isInteger(stock) || stock < 0) return "El stock debe ser un número entero";
+  if (!archivo) return "Selecciona la portada del libro";
+  if (!["image/jpeg", "image/png", "image/webp"].includes(archivo.type)) return "La portada debe ser JPG, PNG o WEBP";
+  if (archivo.size > MAX_BYTES_IMAGEN) return "La portada debe pesar menos de 3 MB";
+  return null;
 }
 
-function verificarSesion() {
-  const token = localStorage.getItem("token");
+async function guardarLibro(evento) {
+  evento.preventDefault();
 
-  if (!token) {
-    alert("Debes iniciar sesión");
-    window.location.href = "/login.html";
-  }
-}
-
-const adminBtn = document.getElementById("adminBtn");
-
-const usuario = obtenerUsuario();
-if (usuario.rol === "admin") {
-  adminBtn.innerHTML = `<li class="nav-item"><a class="nav-link" href="altaLibro.html">Alta Libro</a></li>`;
-}
-
-function AddLibro() {
-
-  if (!usuario || usuario.rol !== "admin") {
-    alert("No tienes permiso");
+  if (App.usuario()?.rol !== "admin") {
+    mostrarModal("No tienes permiso para dar de alta libros.");
     return;
   }
 
-  const fileInput = document.getElementById("imagen");
-  const file = fileInput.files[0];
-  const imagen = file.name;
+  const form = evento.currentTarget;
+  const boton = form.querySelector('button[type="submit"]');
+  const archivo = document.getElementById("imagen").files[0];
+  const libro = {
+    titulo: document.getElementById("titulo").value.trim(),
+    autor: document.getElementById("autor").value.trim(),
+    precio: parseFloat(document.getElementById("precio").value),
+    stock: parseInt(document.getElementById("stock").value, 10)
+  };
 
-  const form = document.getElementById("formAltaProducto");
+  const error = validarFormularioLibro(libro, archivo);
+  if (error) { mostrarModal(error); return; }
 
-  // Evento submit
-  form.addEventListener("submit", async function (e) {
-    e.preventDefault();
+  const contenidoBoton = boton ? [...boton.childNodes] : [];
+  if (boton) {
+    boton.disabled = true;
+    boton.replaceChildren(App.el("span", { class: "spinner-border spinner-border-sm" }), " Subiendo portada…");
+  }
 
-    // Ahora sí definidas correctamente
-    const titulo = document.getElementById("titulo").value;
-    const autor = document.getElementById("autor").value;
-    const precio = parseFloat(document.getElementById("precio").value);
-    const stock = parseInt(document.getElementById("stock").value);
+  try {
+    // 1) Subir imagen
+    const ruta = await subirPortada(archivo);
 
-    try {
-      const response = await fetch(APILI, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Bearer " + localStorage.getItem("token")
-        },
-        body: JSON.stringify({
-          Titulo: titulo,
-          Autor: autor,
-          Precio: precio,
-          Stock: stock,
-          Imagen: imagen //La imagen solo se mostrara si la tiene en la carpeta de imagnes del lado del cliente
-          //puesto que no se encunetran subidas al servidor
-        })
-      });
+    // 2) Guardar libro con la ruta de la imagen
+    if (boton) boton.lastChild.textContent = " Guardando libro…";
+    await App.api("/libro", {
+      method: "POST",
+      body: { Titulo: libro.titulo, Autor: libro.autor, Precio: libro.precio, Stock: libro.stock, Imagen: ruta }
+    });
 
-
-      if (!response.ok) {
-        throw new Error("Error al guardar");
-      }
-
-      mostrarModal("Producto registrado correctamente");
-
-      form.reset();
-      preview.src = "/imagenes/default.png";
-
-    } catch (error) {
-      console.error("Error:", error);
-      mostrarModal("Error al registrar el producto");
-    }
-  });
+    mostrarModal(`"${libro.titulo}" se registró correctamente.`);
+    form.reset(); // vistaPreviaLibro.js limpia la vista previa
+  } catch (err) {
+    console.error("Error al registrar:", err);
+    mostrarModal(err.message || "Error al registrar el libro");
+  } finally {
+    if (boton) { boton.replaceChildren(...contenidoBoton); boton.disabled = false; }
+  }
 }
 
 function mostrarModal(mensaje) {
-    document.getElementById("textoModal").innerText = mensaje;
-    document.getElementById("modalMensaje").style.display = "flex";
+  document.getElementById("textoModal").textContent = mensaje;
+  document.getElementById("modalMensaje").style.display = "flex";
 }
 
 function cerrarModal() {
-    document.getElementById("modalMensaje").style.display = "none";
+  document.getElementById("modalMensaje").style.display = "none";
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  verificarSesion();
-  AddLibro();
+  if (!App.requiereSesion()) return;
+  if (App.usuario()?.rol !== "admin") {
+    window.location.href = "catalogo.html";
+    return;
+  }
+  document.getElementById("formAltaProducto").addEventListener("submit", guardarLibro);
 });

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sin conexión | Librería Fantasy</title>
+    <style>
+        body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+               background:#111; color:#F5F0E6; font-family:Georgia, 'Times New Roman', serif; }
+        .caja { max-width:460px; margin:20px; text-align:center; padding:42px 34px;
+                border:1px solid #B58B35; border-radius:16px; background:#1A1A1A; }
+        .icono { font-size:46px; }
+        h1 { color:#D4B477; font-size:24px; letter-spacing:1px; margin:14px 0 10px; }
+        p { color:#BDB6A8; line-height:1.7; font-family:Arial, sans-serif; font-size:14px; }
+        .enlaces { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:22px; }
+        a, button { font-family:Arial, sans-serif; font-size:14px; padding:10px 16px; border-radius:8px; cursor:pointer;
+                    text-decoration:none; border:1px solid #B58B35; color:#D4B477; background:transparent; }
+        button { background:#B58B35; color:#111; font-weight:bold; }
+    </style>
+</head>
+<body>
+    <main class="caja">
+        <div class="icono" aria-hidden="true">&#128214;</div>
+        <h1>Estás sin conexión</h1>
+        <p>
+            Esta página todavía no está guardada en tu dispositivo.
+            Puedes seguir usando las secciones que ya visitaste: el catálogo,
+            tu carrito y tus favoritos funcionan sin internet, y los cambios
+            se sincronizarán cuando vuelvas a conectarte.
+        </p>
+        <div class="enlaces">
+            <a href="catalogo.html">Catálogo</a>
+            <a href="carrito.html">Mi carrito</a>
+            <a href="historial.html">Historial</a>
+            <button type="button" onclick="location.reload()">Reintentar</button>
+        </div>
+    </main>
+    <script>
+        // Al volver la conexión se recarga automáticamente
+        window.addEventListener("online", () => location.reload());
+    </script>
+</body>
+</html>
