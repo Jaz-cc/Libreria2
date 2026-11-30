@@ -1,0 +1,754 @@
+
+/* =========================================
+   FANTASY - MAPA DEL SITIO
+========================================= */
+
+.mapa-page {
+    --mapa-negro: #111111;
+    --mapa-dorado: #F5C542;
+    --mapa-oro: #B58B35;
+    --mapa-marfil: #F5EFE3;
+    --mapa-fondo: #F8F9FA;
+    --mapa-blanco: #FFFFFF;
+    --mapa-gris: #777777;
+    --mapa-borde: #E5E5E5;
+
+    background: var(--mapa-fondo);
+    font-family: 'Poppins', sans-serif;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.mapa-page [hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   BREADCRUMBS
+========================================= */
+
+.mapa-page .mapa-breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding: 22px 0;
+
+    font-size: 12px;
+    color: #888;
+}
+
+.mapa-page .mapa-breadcrumbs a {
+    color: #666;
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+.mapa-page .mapa-breadcrumbs a:hover {
+    color: var(--mapa-oro);
+}
+
+.mapa-page .mapa-breadcrumbs > i {
+    font-size: 10px;
+    color: #AAA;
+}
+
+.mapa-page .mapa-breadcrumbs .actual {
+    color: #947026;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.mapa-page .mapa-hero {
+    position: relative;
+
+    padding: 55px 20px;
+
+    background:
+        radial-gradient(
+            ellipse at top center,
+            rgba(181, 139, 53, 0.25),
+            transparent 70%
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.92),
+            rgba(0, 0, 0, 0.80)
+        ),
+        url("../imagenes/fondo1.png");
+
+    background-size: cover;
+    background-position: center;
+
+    color: var(--mapa-marfil);
+
+    text-align: center;
+
+    overflow: hidden;
+}
+
+.mapa-page .mapa-hero-contenido {
+    position: relative;
+
+    animation: mapaEntrada 0.7s ease;
+}
+
+.mapa-page .mapa-hero-icono {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 75px;
+    height: 75px;
+
+    margin: 0 auto 22px;
+
+    background: rgba(245, 197, 66, 0.08);
+
+    border: 1px solid rgba(212, 180, 119, 0.35);
+    border-radius: 20px;
+
+    color: #D4B477;
+
+    font-size: 35px;
+
+    box-shadow: 0 0 35px rgba(245, 197, 66, 0.08);
+}
+
+.mapa-page .mapa-etiqueta {
+    color: #D4B477;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    letter-spacing: 4px;
+}
+
+.mapa-page .mapa-hero h1 {
+    font-family: 'Cinzel', serif;
+
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+
+    color: var(--mapa-marfil);
+
+    margin: 18px 0;
+}
+
+.mapa-page .mapa-hero h1 span {
+    color: var(--mapa-dorado);
+
+    text-shadow: 0 0 25px rgba(245, 197, 66, 0.15);
+}
+
+.mapa-page .mapa-hero p {
+    font-size: 14px;
+    line-height: 1.8;
+
+    color: #D2C8B5;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   ORNAMENTOS
+========================================= */
+
+.mapa-page .mapa-ornamento {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-top: 25px;
+
+    color: #D4B477;
+}
+
+.mapa-page .mapa-ornamento span {
+    width: 55px;
+    height: 1px;
+
+    background: #D4B477;
+}
+
+
+/* =========================================
+   CONTENIDO PRINCIPAL
+========================================= */
+
+.mapa-page .mapa-main {
+    width: 100%;
+    max-width: none;
+
+    min-height: 60vh;
+
+    margin: 0;
+    padding: 50px 0 65px;
+
+    background: transparent;
+
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.mapa-page .mapa-encabezado {
+    margin-bottom: 35px;
+}
+
+.mapa-page .mapa-encabezado > span {
+    color: #947026;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 3px;
+}
+
+.mapa-page .mapa-encabezado h2 {
+    font-family: 'Cinzel', serif;
+
+    font-size: clamp(25px, 4vw, 35px);
+    font-weight: 700;
+
+    color: #111;
+
+    text-align: left;
+
+    margin: 12px 0;
+}
+
+.mapa-page .mapa-encabezado p {
+    color: #777;
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   TARJETAS DE NAVEGACIÓN
+========================================= */
+
+.mapa-page .mapa-card {
+    height: 100%;
+
+    padding: 28px;
+
+    background: white;
+
+    border: 1px solid var(--mapa-borde);
+    border-radius: 16px;
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.035);
+
+    transition: 0.3s ease;
+
+    animation: mapaEntrada 0.7s ease;
+}
+
+.mapa-page .mapa-card:hover {
+    border-color: #D4B477;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.mapa-page .mapa-card-header {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    padding-bottom: 22px;
+    margin-bottom: 10px;
+
+    border-bottom: 1px solid #EEEEEE;
+}
+
+.mapa-page .mapa-card-icono {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 58px;
+    height: 58px;
+
+    flex-shrink: 0;
+
+    background: #FFF5D8;
+
+    color: #A47A23;
+
+    border-radius: 14px;
+
+    font-size: 27px;
+}
+
+.mapa-page .mapa-card-header h3 {
+    font-family: 'Cinzel', serif;
+
+    font-size: 19px;
+    font-weight: 700;
+
+    color: #222;
+
+    text-align: left;
+
+    margin: 0 0 7px;
+}
+
+.mapa-page .mapa-card-header p {
+    color: #888;
+
+    font-size: 12px;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   ENLACES DEL MAPA
+========================================= */
+
+.mapa-page .mapa-links {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.mapa-page .mapa-link {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    width: 100%;
+
+    padding: 16px 12px;
+    margin: 0;
+
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    color: #333;
+
+    text-decoration: none;
+    text-align: left;
+
+    transition: 0.3s ease;
+}
+
+.mapa-page .mapa-link:hover {
+    background: #FFFCF4;
+
+    border-color: #E8D9B6;
+
+    color: #947026;
+
+    transform: translateX(3px);
+}
+
+.mapa-page .mapa-link > i:first-child {
+    color: #B58B35;
+
+    font-size: 20px;
+
+    flex-shrink: 0;
+}
+
+.mapa-page .mapa-link > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.mapa-page .mapa-link strong {
+    display: block;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    margin-bottom: 5px;
+}
+
+.mapa-page .mapa-link small {
+    display: block;
+
+    color: #888;
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.mapa-page .mapa-link .flecha {
+    color: #AAA;
+
+    font-size: 12px;
+
+    transition: 0.3s ease;
+}
+
+.mapa-page .mapa-link:hover .flecha {
+    color: #B58B35;
+
+    transform: translateX(3px);
+}
+
+.mapa-page .mapa-link-button {
+    font-family: inherit;
+
+    cursor: pointer;
+
+    box-shadow: none;
+}
+
+
+/* =========================================
+   PÁGINA ACTUAL
+========================================= */
+
+.mapa-page .mapa-link-activo {
+    background: #FFF9E8;
+
+    border-color: #EBD9A9;
+}
+
+.mapa-page .mapa-link-activo strong {
+    color: #947026;
+}
+
+.mapa-page .mapa-actual {
+    display: inline-block;
+
+    padding: 6px 10px;
+
+    background: #F5E8C5;
+    color: #80601F;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 500;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   ADMINISTRACIÓN
+========================================= */
+
+.mapa-page .mapa-card-admin {
+    border-top: 3px solid #B58B35;
+}
+
+.mapa-page .mapa-admin-etiqueta {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 12px;
+
+    margin: 12px 0;
+
+    background: #FFFCF4;
+
+    border: 1px solid #E8D9B6;
+    border-radius: 8px;
+
+    color: #947026;
+
+    font-size: 11px;
+}
+
+.mapa-page .mapa-admin-etiqueta i {
+    font-size: 15px;
+}
+
+
+/* =========================================
+   SECCIÓN DE AYUDA
+========================================= */
+
+.mapa-page .mapa-ayuda {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 22px;
+
+    padding: 30px;
+
+    margin-top: 35px;
+
+    background: linear-gradient(
+        135deg,
+        #FFFCF4,
+        #F5EFE3
+    );
+
+    border: 1px solid #E5D4AE;
+    border-radius: 15px;
+}
+
+.mapa-page .mapa-ayuda-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 65px;
+
+    flex-shrink: 0;
+
+    background: #F5E8C5;
+
+    color: #A47A23;
+
+    border-radius: 50%;
+
+    font-size: 30px;
+}
+
+.mapa-page .mapa-ayuda-texto {
+    flex: 1;
+    min-width: 180px;
+}
+
+.mapa-page .mapa-ayuda-texto h3 {
+    font-family: 'Cinzel', serif;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    color: #80601F;
+
+    text-align: left;
+
+    margin: 0 0 8px;
+}
+
+.mapa-page .mapa-ayuda-texto p {
+    color: #8A7957;
+
+    font-size: 12px;
+    line-height: 1.7;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   BOTÓN CONTACTAR
+========================================= */
+
+.mapa-page .mapa-btn-contacto {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 14px 20px;
+
+    background: var(--mapa-dorado);
+
+    color: #111;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.mapa-page .mapa-btn-contacto:hover {
+    background: #E8B631;
+
+    color: #111;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 20px #F5C54235;
+}
+
+
+/* =========================================
+   FRASE DECORATIVA
+========================================= */
+
+.mapa-page .mapa-frase {
+    text-align: center;
+
+    padding: 30px 15px 0;
+
+    margin-top: 20px;
+}
+
+.mapa-page .mapa-frase p {
+    font-family: 'Cinzel', serif;
+
+    font-size: 20px;
+    font-weight: 600;
+
+    color: #806A39;
+
+    margin: 20px 0 10px;
+}
+
+.mapa-page .mapa-frase small {
+    color: #A48A52;
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+}
+
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+.mapa-page .mapa-link:focus-visible,
+.mapa-page .mapa-btn-contacto:focus-visible {
+    outline: 2px solid #B58B35;
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   ANIMACIÓN
+========================================= */
+
+@keyframes mapaEntrada {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 767px) {
+
+    .mapa-page .mapa-hero {
+        padding: 40px 15px;
+    }
+
+    .mapa-page .mapa-hero-icono {
+        width: 60px;
+        height: 60px;
+
+        font-size: 28px;
+    }
+
+    .mapa-page .mapa-etiqueta {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .mapa-page .mapa-hero h1 {
+        font-size: 32px;
+    }
+
+    .mapa-page .mapa-hero p {
+        font-size: 12px;
+    }
+
+    .mapa-page .mapa-main {
+        padding: 35px 0 45px;
+    }
+
+    .mapa-page .mapa-card {
+        padding: 20px;
+    }
+
+    .mapa-page .mapa-card-icono {
+        width: 48px;
+        height: 48px;
+
+        font-size: 23px;
+    }
+
+    .mapa-page .mapa-card-header h3 {
+        font-size: 16px;
+    }
+
+    .mapa-page .mapa-link {
+        padding: 13px 8px;
+
+        gap: 10px;
+    }
+
+    .mapa-page .mapa-link strong {
+        font-size: 12px;
+    }
+
+    .mapa-page .mapa-link small {
+        font-size: 10px;
+    }
+
+    .mapa-page .mapa-ayuda {
+        padding: 25px 20px;
+
+        flex-direction: column;
+
+        text-align: center;
+    }
+
+    .mapa-page .mapa-ayuda-texto h3 {
+        text-align: center;
+    }
+
+    .mapa-page .mapa-btn-contacto {
+        width: 100%;
+    }
+
+    .mapa-page .mapa-frase p {
+        font-size: 17px;
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mapa-page *,
+    .mapa-page *::before,
+    .mapa-page *::after {
+
+        animation: none !important;
+        transition: none !important;
+
+    }
+
+}

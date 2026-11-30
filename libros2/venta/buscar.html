@@ -1,91 +1,468 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Buscardor</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-  <link rel="stylesheet" href="css/estilo.css">
-</head>
-<body class="catalogo-bg pt-5">
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport"  content="width=device-width, initial-scale=1.0">
+    <title>Buscar libros | Fantasy</title>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- Tipografías -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Estilos -->
+    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/buscar.css">
+    </head>
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-black fixed-top">
-  <div class="container">
-    <a class="navbar-brand" href="index.html">Librería</a>
+    <body class="home-page buscar-page">
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+        <!-- ================= NAVBAR ================= -->
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top fantasy-navbar">
 
-    <div class="collapse navbar-collapse" id="menu">
-      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
-        <li class="nav-item"><a class="nav-link" href="catalogo.html">Libros</a></li>
-        <li class="nav-item"><a class="nav-link" href="buscar.html">Buscar</a></li>
-        <li class="nav-item"><a class="nav-link" href="carrito.html">Carrito</a></li>
-        <span id="adminBtn"></span>
-        <li class="nav-item"><a class="nav-link" href="sitiomapa.html">Mapa del sitio</a></li>
-        <!-- login -->
-        <li class="nav-item">
-          <button type="text" class="btn btn-dark nav-link" onclick="cerrarSesion()">➜]</button>
-        </li>
-      </ul>
-    </div>
-  </div>
-</nav>
-<!-- Breadcrumbs -->
-<nav class="breadcrumbs">
-  <a href="index.html">Inicio</a>
-  <span>›</span>
-  <a href="catalogo.html">Libros</a>
-  <span>›</span>
-  <span>Buscar</span>
-</nav>
+            <div class="container">
 
-<!-- contenido principal -->
-<main>
-  <h2>Búsqueda de Libros</h2>
-  <!-- formulario de busqueda -->
-  <input 
-    type="text" 
-    id="busqueda" 
-    placeholder="Buscar por título o autor" required
-  >
+                <a class="navbar-brand fantasy-brand"
+                href="index.html">
 
-  <button type="button" onclick="buscarLibro()">Buscar</button>
-  <!-- Resultados -->
-  <div id="resultado"></div>
-</main>
+                    <img src="imagenes/logo.png" alt="Fantasy">
 
-<footer class="footer">
-  <div class="footer-contenido">
+                    <div class="brand-text">
+                        <span>FANTASY</span>
+                        <small>LIBRERÍA</small>
+                    </div>
 
-    <div class="footer-seccion">
-      <h3>Librería</h3>
-      <p>Tu tienda de libros favorita. Encontraras clásicos, novelas, ciencia ficción y más.</p>
-    </div>
+                </a>
 
-    <div class="footer-seccion">
-      <h3>Atención al Cliente</h3>
-      <p>📧 soporte@libreria.com</p>
-      <p>📞 +52 55 1234 5678</p>
-      <p>Lun - Vie / 9:00 - 18:00</p>
-    </div>
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#menu"
+                        aria-controls="menu"
+                        aria-expanded="false"
+                        aria-label="Abrir menú">
 
-    <div class="footer-seccion">
-      <h3>Síguenos</h3>
-      <p>Facebook</p>
-      <p>Instagram</p>
-      <p>Twitter</p>
-    </div>
+                    <span class="navbar-toggler-icon"></span>
 
-  </div>
-  <div class="footer-copy">
-    © 2026 Librería — Todos los derechos reservados
-  </div>
-</footer>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/login.js"></script>
-<script src="js/buscar.js"></script>
-</body>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menu">
+
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                        <li class="nav-item">
+
+                            <a class="nav-link" href="index.html">
+
+                                <i class="bi bi-house-door"></i>
+                                Inicio
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link" href="catalogo.html">
+
+                                <i class="bi bi-book"></i>
+                                Libros
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link active"
+                            href="buscar.html"
+                            aria-current="page">
+
+                                <i class="bi bi-search"></i>
+                                Buscar
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link" href="carrito.html">
+
+                                <i class="bi bi-bag"></i>
+                                Carrito
+
+                            </a>
+
+                        </li>
+
+                        <!-- Opción de administrador -->
+                        <li class="nav-item" id="adminBtn" hidden></li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link" href="sitiomapa.html">
+
+                                <i class="bi bi-diagram-3"></i>
+                                Mapa del sitio
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <button type="button"
+                                    class="btn btn-salir"
+                                    onclick="cerrarSesion()">
+
+                                <i class="bi bi-box-arrow-right"></i>
+                                Salir
+
+                            </button>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+
+        <!-- ================= BREADCRUMBS ================= -->
+        <div class="container">
+
+            <nav class="buscar-breadcrumbs"
+                aria-label="Ruta de navegación">
+
+                <a href="index.html">
+
+                    <i class="bi bi-house-door"></i>
+                    Inicio
+
+                </a>
+
+                <i class="bi bi-chevron-right"></i>
+
+                <a href="catalogo.html">Libros</a>
+
+                <i class="bi bi-chevron-right"></i>
+
+                <span class="actual">Buscar</span>
+
+            </nav>
+
+        </div>
+
+
+        <!-- ================= CONTENIDO PRINCIPAL ================= -->
+        <main class="buscar-main">
+
+            <!-- ENCABEZADO DEL BUSCADOR -->
+            <section class="buscar-hero">
+
+                <div class="buscar-hero-overlay"></div>
+
+                <div class="buscar-hero-contenido container">
+
+                    <span class="buscar-etiqueta">
+
+                        <i class="bi bi-stars"></i>
+
+                        DESCUBRE TU PRÓXIMA HISTORIA
+
+                    </span>
+
+                    <h1>
+
+                        Encuentra tu próximo
+                        <span>libro</span>
+
+                    </h1>
+
+                    <p>
+
+                        Explora nuestro catálogo y encuentra
+                        historias que despierten tu imaginación.
+
+                    </p>
+
+
+                    <!-- FORMULARIO DE BÚSQUEDA -->
+
+                    <form id="formBuscarLibro"
+                        class="buscar-formulario">
+
+                        <div class="buscar-input-container">
+
+                            <i class="bi bi-search buscar-icono"></i>
+
+                            <input type="search"
+                                id="busqueda"
+                                placeholder="Buscar por título o autor..."
+                                aria-label="Buscar por título o autor"
+                                autocomplete="off"
+                                required>
+
+                            <button type="submit"
+                                    class="buscar-btn">
+
+                                <i class="bi bi-search"></i>
+
+                                Buscar
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+
+                    <!-- SUGERENCIAS -->
+
+                    <div class="buscar-sugerencias">
+
+                        <span>Prueba con:</span>
+
+                        <button type="button"
+                                class="sugerencia"
+                                data-busqueda="Tolkien">
+
+                            Tolkien
+
+                        </button>
+
+                        <button type="button"
+                                class="sugerencia"
+                                data-busqueda="El Principito">
+
+                            El Principito
+
+                        </button>
+
+                        <button type="button"
+                                class="sugerencia"
+                                data-busqueda="Harry Potter">
+
+                            Harry Potter
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= RESULTADOS ================= -->
+            <section class="buscar-resultados">
+
+                <div class="container">
+
+                    <div class="resultados-encabezado">
+
+                        <div>
+
+                            <span class="resultados-etiqueta">
+
+                                <i class="bi bi-collection"></i>
+
+                                CATÁLOGO FANTASY
+
+                            </span>
+
+                            <h2>Resultados de búsqueda</h2>
+
+                            <p id="estadoBusqueda">
+
+                                Encuentra el libro que estás buscando.
+
+                            </p>
+
+                        </div>
+
+                        <a href="catalogo.html"
+                        class="btn-ver-catalogo">
+
+                            <i class="bi bi-grid"></i>
+
+                            Ver catálogo completo
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- CONTENEDOR DE RESULTADOS -->
+
+                    <div id="resultado" aria-live="polite">
+
+                        <!-- Estado inicial -->
+
+                        <div class="buscar-estado-vacio">
+
+                            <div class="estado-icono">
+
+                                <i class="bi bi-search"></i>
+
+                            </div>
+
+                            <h3>
+
+                                Tu próxima aventura comienza aquí
+
+                            </h3>
+
+                            <p>
+
+                                Escribe el título o el nombre del autor
+                                de un libro para comenzar tu búsqueda.
+
+                            </p>
+
+                            <div class="estado-ornamento">
+
+                                <span></span>
+
+                                <i class="bi bi-stars"></i>
+
+                                <span></span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="fantasy-footer">
+
+            <div class="container">
+
+                <div class="row g-5">
+
+                    <div class="col-lg-4 col-md-6">
+
+                        <div class="footer-marca">
+
+                            <img src="imagenes/logo.png" alt="Fantasy">
+
+                            <span>FANTASY</span>
+
+                        </div>
+
+                        <p>
+
+                            Más que una librería, un espacio donde
+                            las historias cobran vida y la imaginación
+                            no tiene límites.
+
+                        </p>
+
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+
+                        <h3>Explorar</h3>
+
+                        <a href="index.html">Inicio</a>
+                        <a href="catalogo.html">Catálogo</a>
+                        <a href="buscar.html">Buscar libros</a>
+                        <a href="carrito.html">Mi carrito</a>
+                        <a href="sitiomapa.html">Mapa del sitio</a>
+
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+
+                        <h3>Atención al cliente</h3>
+
+                        <p>
+
+                            <i class="bi bi-envelope"></i>
+
+                            soporte@libreria.com
+
+                        </p>
+
+                        <p>
+
+                            <i class="bi bi-telephone"></i>
+
+                            +52 55 1234 5678
+
+                        </p>
+
+                        <p>
+
+                            <i class="bi bi-clock"></i>
+
+                            Lun - Vie / 9:00 - 18:00
+
+                        </p>
+
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+
+                        <h3>Síguenos</h3>
+
+                        <div class="redes-sociales">
+
+                            <span aria-label="Facebook">
+
+                                <i class="bi bi-facebook"></i>
+
+                            </span>
+
+                            <span aria-label="Instagram">
+
+                                <i class="bi bi-instagram"></i>
+
+                            </span>
+
+                            <span aria-label="X">
+
+                                <i class="bi bi-twitter-x"></i>
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="fantasy-footer-copy">
+
+                    © 2026 Librería Fantasy —
+                    Todos los derechos reservados.
+
+                </div>
+
+            </div>
+
+        </footer>
+
+
+        <!-- ================= SCRIPTS ================= -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+        <script src="js/login.js"></script>
+        <script src="js/buscar.js"></script>
+        <script src="js/buscarUI.js"></script>
+
+    </body>
 </html>

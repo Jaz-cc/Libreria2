@@ -1,0 +1,766 @@
+
+/* =========================================
+   LIBRERÍA FANTASY - SPLASH SCREEN
+========================================= */
+
+:root {
+    --negro: #000000;
+    --carbon: #111111;
+    --dorado: #F5C542;
+    --dorado-oscuro: #B58B35;
+    --dorado-claro: #FFE9AE;
+    --marfil: #F5EFE3;
+    --gris: #AAAAAA;
+    --duracion-carga: 3s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--negro);
+    overflow: hidden;
+}
+
+
+/* =========================================
+   PANTALLA PRINCIPAL
+========================================= */
+
+.splash-screen {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: radial-gradient(
+        ellipse at 50% 40%,
+        #392d17 0%,
+        #17130c 35%,
+        #080808 75%,
+        #000000 100%
+    );
+
+    color: var(--marfil);
+    overflow: hidden;
+    isolation: isolate;
+    transition: opacity 0.8s ease;
+}
+
+
+/* =========================================
+   AURA DORADA
+========================================= */
+
+.aura-dorada {
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    top: 40%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background: radial-gradient(
+        circle,
+        rgba(245, 197, 66, 0.13),
+        rgba(181, 139, 53, 0.05) 40%,
+        transparent 70%
+    );
+
+    filter: blur(35px);
+    pointer-events: none;
+
+    animation: respirarAura 4s ease-in-out infinite;
+}
+
+
+/* =========================================
+   MARCO DECORATIVO
+========================================= */
+
+.marco-decorativo {
+    position: absolute;
+    inset: 25px;
+
+    border: 1px solid rgba(245, 197, 66, 0.25);
+
+    pointer-events: none;
+}
+
+.marco-decorativo::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+
+    border: 1px solid rgba(245, 197, 66, 0.08);
+}
+
+
+/* Esquinas doradas */
+
+.esquina {
+    position: absolute;
+
+    width: 45px;
+    height: 45px;
+
+    border-color: var(--dorado-oscuro);
+    border-style: solid;
+    border-width: 0;
+}
+
+.superior-izquierda {
+    top: -1px;
+    left: -1px;
+
+    border-top-width: 2px;
+    border-left-width: 2px;
+}
+
+.superior-derecha {
+    top: -1px;
+    right: -1px;
+
+    border-top-width: 2px;
+    border-right-width: 2px;
+}
+
+.inferior-izquierda {
+    bottom: -1px;
+    left: -1px;
+
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+}
+
+.inferior-derecha {
+    bottom: -1px;
+    right: -1px;
+
+    border-bottom-width: 2px;
+    border-right-width: 2px;
+}
+
+
+/* =========================================
+   CONTENIDO CENTRAL
+========================================= */
+
+.splash-content {
+    position: relative;
+    z-index: 5;
+
+    width: 100%;
+    max-width: 650px;
+
+    padding: 30px;
+
+    text-align: center;
+
+    animation: fadeIn 1.5s ease;
+}
+
+
+/* =========================================
+   LOGOTIPO
+========================================= */
+
+.logo-container {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-bottom: 15px;
+}
+
+.logo {
+    width: 230px;
+    height: 230px;
+
+    max-width: 100%;
+
+    object-fit: contain;
+
+    filter: drop-shadow(
+        0 0 15px rgba(245, 197, 66, 0.35)
+    );
+
+    animation: flotarLogo 3s ease-in-out infinite;
+}
+
+
+/* =========================================
+   NOMBRE DE LA LIBRERÍA
+========================================= */
+
+.subtitle {
+    font-family: 'Cinzel', serif;
+
+    font-size: 13px;
+    font-weight: 400;
+
+    letter-spacing: 10px;
+
+    color: var(--marfil);
+
+    margin-bottom: 8px;
+}
+
+h1 {
+    font-family: 'Cinzel', serif;
+
+    font-size: clamp(40px, 7vw, 72px);
+    font-weight: 700;
+
+    letter-spacing: 9px;
+
+    margin: 0;
+
+    color: var(--dorado);
+
+    text-shadow:
+        0 0 20px rgba(245, 197, 66, 0.20),
+        0 0 40px rgba(245, 197, 66, 0.10);
+}
+
+
+/* =========================================
+   ORNAMENTO DORADO
+========================================= */
+
+.ornamento {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    margin: 18px 0;
+}
+
+.ornamento span {
+    width: 75px;
+    height: 1px;
+}
+
+.ornamento span:first-child {
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--dorado)
+    );
+}
+
+.ornamento span:last-child {
+    background: linear-gradient(
+        90deg,
+        var(--dorado),
+        transparent
+    );
+}
+
+.estrella {
+    color: var(--dorado);
+
+    font-size: 23px;
+
+    text-shadow: 0 0 12px var(--dorado);
+
+    animation: brillar 2s ease-in-out infinite;
+}
+
+
+/* =========================================
+   ESLOGAN
+========================================= */
+
+.eslogan {
+    font-family: 'Playfair Display', serif;
+
+    font-style: italic;
+    font-size: clamp(15px, 2vw, 20px);
+
+    font-weight: 400;
+    letter-spacing: 1px;
+
+    color: var(--marfil);
+
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   BARRA DE CARGA
+========================================= */
+
+.loading-container {
+    width: 250px;
+    max-width: 85%;
+    height: 4px;
+
+    background: rgba(255, 255, 255, 0.10);
+
+    border-radius: 20px;
+    overflow: hidden;
+
+    margin: 40px auto 17px;
+}
+
+.loading-bar {
+    position: relative;
+
+    width: 0;
+    height: 100%;
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+        90deg,
+        var(--dorado-oscuro),
+        var(--dorado),
+        var(--dorado-claro)
+    );
+
+    box-shadow: 0 0 15px rgba(245, 197, 66, 0.6);
+
+    animation: loading var(--duracion-carga)
+               linear forwards;
+}
+
+
+/* Reflejo de la barra */
+
+.loading-bar::after {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.65),
+        transparent
+    );
+
+    animation: reflejo 1.5s linear infinite;
+}
+
+
+/* =========================================
+   TEXTO DE CARGA
+========================================= */
+
+.loading-text {
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 10px;
+    font-weight: 400;
+
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    color: #b7aa8f;
+
+    animation: parpadear 2s ease-in-out infinite;
+}
+
+
+/* =========================================
+   INFORMACIÓN INSTITUCIONAL
+========================================= */
+
+.version {
+    position: absolute;
+
+    bottom: 45px;
+    left: 0;
+
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px;
+    padding: 0 30px;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 10px;
+    font-weight: 400;
+
+    letter-spacing: 2px;
+
+    text-align: center;
+
+    color: #b7aa8f;
+}
+
+.version-linea {
+    width: 30px;
+    height: 1px;
+
+    background: var(--dorado-oscuro);
+
+    opacity: 0.5;
+}
+
+
+/* =========================================
+   PARTÍCULAS DORADAS
+========================================= */
+
+.particulas {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.particulas span {
+    position: absolute;
+
+    width: 3px;
+    height: 3px;
+
+    border-radius: 50%;
+
+    background: var(--dorado);
+
+    box-shadow: 0 0 10px var(--dorado);
+
+    opacity: 0;
+
+    animation: flotarParticula 6s linear infinite;
+}
+
+.particulas span:nth-child(1) {
+    left: 10%;
+    top: 80%;
+    animation-delay: 0s;
+}
+
+.particulas span:nth-child(2) {
+    left: 20%;
+    top: 45%;
+    animation-delay: 1s;
+}
+
+.particulas span:nth-child(3) {
+    left: 30%;
+    top: 70%;
+    animation-delay: 2s;
+}
+
+.particulas span:nth-child(4) {
+    left: 40%;
+    top: 25%;
+    animation-delay: 0.5s;
+}
+
+.particulas span:nth-child(5) {
+    left: 55%;
+    top: 85%;
+    animation-delay: 1.5s;
+}
+
+.particulas span:nth-child(6) {
+    left: 65%;
+    top: 60%;
+    animation-delay: 3s;
+}
+
+.particulas span:nth-child(7) {
+    left: 75%;
+    top: 30%;
+    animation-delay: 2.5s;
+}
+
+.particulas span:nth-child(8) {
+    left: 85%;
+    top: 75%;
+    animation-delay: 4s;
+}
+
+.particulas span:nth-child(9) {
+    left: 90%;
+    top: 45%;
+    animation-delay: 0.8s;
+}
+
+.particulas span:nth-child(10) {
+    left: 15%;
+    top: 30%;
+    animation-delay: 3.5s;
+}
+
+
+/* =========================================
+   ANIMACIONES
+========================================= */
+
+/* Entrada del contenido */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Movimiento suave del logotipo */
+
+@keyframes flotarLogo {
+    0%, 100% {
+        transform: translateY(0);
+
+        filter: drop-shadow(
+            0 0 12px rgba(245, 197, 66, 0.30)
+        );
+    }
+
+    50% {
+        transform: translateY(-8px);
+
+        filter: drop-shadow(
+            0 0 25px rgba(245, 197, 66, 0.60)
+        );
+    }
+}
+
+
+/* Aura respirando */
+
+@keyframes respirarAura {
+    0%, 100% {
+        opacity: 0.6;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.15);
+    }
+}
+
+
+/* Brillo del ornamento */
+
+@keyframes brillar {
+    0%, 100% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+
+/* Progreso de carga */
+
+@keyframes loading {
+    from {
+        width: 0%;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+
+/* Reflejo de la barra */
+
+@keyframes reflejo {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(100%);
+    }
+}
+
+
+/* Texto de carga */
+
+@keyframes parpadear {
+    0%, 100% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+
+/* Movimiento de partículas */
+
+@keyframes flotarParticula {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.5);
+    }
+
+    25% {
+        opacity: 0.8;
+    }
+
+    75% {
+        opacity: 0.5;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-100px) scale(1.2);
+    }
+}
+
+
+/* =========================================
+   TRANSICIÓN DE SALIDA
+========================================= */
+
+.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   RESPONSIVE - CELULARES
+========================================= */
+
+@media (max-width: 600px) {
+
+    .marco-decorativo {
+        inset: 15px;
+    }
+
+    .esquina {
+        width: 30px;
+        height: 30px;
+    }
+
+    .logo {
+        width: 180px;
+        height: 180px;
+    }
+
+    .splash-content {
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 40px;
+        letter-spacing: 5px;
+    }
+
+    .subtitle {
+        font-size: 11px;
+        letter-spacing: 7px;
+    }
+
+    .eslogan {
+        font-size: 15px;
+    }
+
+    .loading-container {
+        width: 190px;
+        margin-top: 30px;
+    }
+
+    .loading-text {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .version {
+        bottom: 35px;
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .version-linea {
+        display: none;
+    }
+
+}
+
+
+/* Pantallas de poca altura */
+
+@media (max-height: 600px) {
+
+    .logo {
+        width: 120px;
+        height: 120px;
+    }
+
+    h1 {
+        font-size: 35px;
+    }
+
+    .ornamento {
+        margin: 8px 0;
+    }
+
+    .loading-container {
+        margin-top: 20px;
+    }
+
+    .version {
+        bottom: 20px;
+    }
+
+}
+
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .logo,
+    .aura-dorada,
+    .estrella,
+    .particulas span,
+    .splash-content,
+    .loading-text,
+    .loading-bar::after {
+        animation: none;
+    }
+
+    .splash-screen {
+        transition: none;
+    }
+
+}

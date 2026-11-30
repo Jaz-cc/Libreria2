@@ -483,3 +483,44 @@ document.addEventListener("DOMContentLoaded", () => {
   cargarCarrito();   // carrito.html
   cargarResumen();   // pago.html
 });
+
+
+
+
+// VERSION IA ==========================================================================================================
+
+document.getElementById("listaCarrito").innerHTML = `
+
+    <div class="carrito-vacio">
+
+        <div class="carrito-vacio-icono">
+
+            <i class="bi bi-bag"></i>
+
+        </div>
+
+        <h3>Tu carrito está vacío</h3>
+
+        <p>
+
+            Todavía no has agregado libros a tu carrito.
+            Descubre nuevas historias y comienza
+            tu próxima aventura.
+
+        </p>
+
+        <a href="catalogo.html"
+           class="btn-explorar-libros">
+
+            <i class="bi bi-book"></i>
+
+            Explorar catálogo
+
+        </a>
+
+    </div>
+
+`;
+
+document.getElementById("totalCarrito").textContent = "$0.00";
+

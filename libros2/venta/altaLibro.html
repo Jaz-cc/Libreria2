@@ -3,129 +3,652 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alta de Producto</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>Alta Libro | Fantasy</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- Tipografías -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Estilos -->
     <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/altaLibro.css">
 </head>
-<body>
-  <!-- BARRA DE NAVEGACIÓN -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-black fixed-top">
-    <div class="container">
-        <a class="navbar-brand" href="index.html">Librería</a>
+<body class="home-page alta-libro-page">
+    
+    <!-- ================= NAVBAR ================= -->
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
-        <span class="navbar-toggler-icon"></span>
-        </button>
-        <!-- Menu de navegación  -->
-        <div class="collapse navbar-collapse" id="menu">
-        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-            <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
-            <li class="nav-item"><a class="nav-link" href="catalogo.html">Libros</a></li>
-            <li class="nav-item"><a class="nav-link" href="buscar.html">Buscar</a></li>
-            <li class="nav-item"><a class="nav-link" href="carrito.html">Carrito</a></li>
-            <span id="adminBtn"></span>
-            <li class="nav-item"><a class="nav-link" href="sitiomapa.html">Mapa del sitio</a></li>
-            <!-- login -->
-            <li class="nav-item">
-                <button type="text" class="btn btn-dark nav-link" onclick="cerrarSesion()">➜]</button>
-            </li>
-        </ul>
-        </div>
-    </div>
-    </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top fantasy-navbar">
+        <div class="container">
 
-    <!-- BREADCRUMBS -->
-    <nav class="breadcrumbs">
-    <a href="../index.html">Inicio</a>
-    <span>›</span>
-    <span>Alta de Libros</span>
-    </nav>
+            <a class="navbar-brand fantasy-brand" href="index.html">
 
-    <!-- CONTENEDOR PRINCIPAL -->
-    <div class="container mt-4">
-        <div class="detalle-container">
-            <div class="detalle-card">
-                
-                <!-- FORMULARIO -->
-                <div class="detalle-info">
-                    <h2 class="mb-4">📙 Registrar Nuevo Libro</h2>
-                    <hr>
+                <img src="imagenes/logo.png" alt="Fantasy">
 
-                    <form id="formAltaProducto">
+                <div class="brand-text">
+                    <span>FANTASY</span>
+                    <small>LIBRERÍA</small>
+                </div>
 
-                        <!-- TITULO -->
-                        <label>Título del libro</label>
-                        <input type="text" id="titulo" required>
+            </a>
 
-                        <!-- AUTOR -->
-                        <label>Autor</label>
-                        <input type="text" id="autor" required>
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menu"
+                    aria-controls="menu"
+                    aria-expanded="false"
+                    aria-label="Abrir menú">
 
-                        <!-- PRECIO -->
-                        <label>Precio</label>
-                        <input type="number" id="precio" min="1" required>
+                <span class="navbar-toggler-icon"></span>
 
-                        <!-- STOCK -->
-                        <label>Stock disponible</label>
-                        <input type="number" id="stock" min="0" required>
+            </button>
 
-                        <!-- IMAGEN -->
-                        <label>Imagen del libro</label>
-                        <input type="file" id="imagen" placeholder="../imagenes/libro.jpg">
+            <div class="collapse navbar-collapse" id="menu">
 
-                        <br>
+                <ul class="navbar-nav ms-auto align-items-lg-center">
 
-                        <!-- BOTÓN -->
-                        <button type="submit" class="btn-comprar" onclick="AddLibro()">
-                        Guardar Producto
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="bi bi-house-door"></i>
+                            Inicio
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="catalogo.html">
+                            <i class="bi bi-book"></i>
+                            Libros
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="buscar.html">
+                            <i class="bi bi-search"></i>
+                            Buscar
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="carrito.html">
+                            <i class="bi bi-bag"></i>
+                            Carrito
+                        </a>
+                    </li>
+
+                    <!-- Opción para administrador -->
+                    <li class="nav-item" id="adminBtn">
+                        <a class="nav-link active" href="altaLibro.html" aria-current="page">
+
+                            <i class="bi bi-journal-plus"></i>
+                            Alta Libro
+
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="sitiomapa.html">
+                            <i class="bi bi-diagram-3"></i>
+                            Mapa del sitio
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <button type="button"
+                                class="btn btn-salir"
+                                onclick="cerrarSesion()">
+
+                            <i class="bi bi-box-arrow-right"></i>
+                            Salir
+
                         </button>
+                    </li>
 
-                    </form>
+                </ul>
+
+            </div>
+
+        </div>
+    </nav>
+    
+    <!-- ================= ALTA DE LIBROS ================= -->
+
+    <section class="alta-libro-contenedor">
+
+        <div class="container">
+
+            <!-- BREADCRUMBS -->
+
+            <nav class="alta-breadcrumbs"
+                aria-label="Ruta de navegación">
+
+                <a href="index.html">
+                    <i class="bi bi-house-door"></i>
+                    Inicio
+                </a>
+
+                <i class="bi bi-chevron-right"></i>
+
+                <span>Administración</span>
+
+                <i class="bi bi-chevron-right"></i>
+
+                <span class="actual">Alta de libros</span>
+
+            </nav>
+
+
+            <!-- ENCABEZADO -->
+
+            <div class="alta-encabezado">
+
+                <div>
+
+                    <span class="alta-etiqueta">
+                        <i class="bi bi-grid"></i>
+                        PANEL DE ADMINISTRACIÓN
+                    </span>
+
+                    <h1>Registrar nuevo libro</h1>
+
+                    <p>
+                        Agrega una nueva historia al catálogo
+                        de Librería Fantasy.
+                    </p>
+
+                </div>
+
+                <a href="catalogo.html" class="alta-btn-volver">
+
+                    <i class="bi bi-arrow-left"></i>
+                    Volver al catálogo
+
+                </a>
+
+            </div>
+
+
+            <!-- FORMULARIO PRINCIPAL -->
+
+            <form id="formAltaProducto">
+
+                <div class="row g-4">
+
+                    <!-- ================= INFORMACIÓN ================= -->
+
+                    <div class="col-lg-8">
+
+                        <div class="alta-card">
+
+                            <!-- Encabezado -->
+
+                            <div class="alta-card-header">
+
+                                <div class="alta-icono">
+                                    <i class="bi bi-book"></i>
+                                </div>
+
+                                <div>
+
+                                    <h2>Información del libro</h2>
+
+                                    <p>
+                                        Completa los datos generales
+                                        del nuevo producto.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- TÍTULO -->
+
+                            <div class="alta-field">
+
+                                <label for="titulo">
+                                    Título del libro
+                                    <span>*</span>
+                                </label>
+
+                                <div class="alta-input">
+
+                                    <i class="bi bi-bookmark"></i>
+
+                                    <input type="text"
+                                        id="titulo"
+                                        placeholder="Ej. El nombre del viento"
+                                        required>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- AUTOR -->
+
+                            <div class="alta-field">
+
+                                <label for="autor">
+                                    Autor
+                                    <span>*</span>
+                                </label>
+
+                                <div class="alta-input">
+
+                                    <i class="bi bi-person"></i>
+
+                                    <input type="text"
+                                        id="autor"
+                                        placeholder="Nombre del autor"
+                                        required>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="alta-separador"></div>
+
+
+                            <!-- PRECIO E INVENTARIO -->
+
+                            <div class="alta-card-header">
+
+                                <div class="alta-icono">
+                                    <i class="bi bi-box-seam"></i>
+                                </div>
+
+                                <div>
+
+                                    <h2>Precio e inventario</h2>
+
+                                    <p>
+                                        Define el precio y las unidades
+                                        disponibles.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="row g-3">
+
+                                <!-- PRECIO -->
+
+                                <div class="col-md-6">
+
+                                    <div class="alta-field">
+
+                                        <label for="precio">
+                                            Precio (MXN)
+                                            <span>*</span>
+                                        </label>
+
+                                        <div class="alta-input">
+
+                                            <i class="bi bi-currency-dollar"></i>
+
+                                            <input type="number"
+                                                id="precio"
+                                                min="1"
+                                                step="0.01"
+                                                placeholder="0.00"
+                                                required>
+
+                                            <span class="alta-unidad">
+                                                MXN
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- STOCK -->
+
+                                <div class="col-md-6">
+
+                                    <div class="alta-field">
+
+                                        <label for="stock">
+                                            Stock disponible
+                                            <span>*</span>
+                                        </label>
+
+                                        <div class="alta-input">
+
+                                            <i class="bi bi-boxes"></i>
+
+                                            <input type="number"
+                                                id="stock"
+                                                min="0"
+                                                step="1"
+                                                placeholder="0"
+                                                required>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- INFORMACIÓN -->
+
+                            <div class="alta-nota">
+
+                                <i class="bi bi-info-circle"></i>
+
+                                <p>
+                                    Los campos marcados con
+                                    <strong>*</strong>
+                                    son obligatorios.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ================= PORTADA ================= -->
+
+                    <div class="col-lg-4">
+
+                        <div class="alta-card portada-card">
+
+                            <div class="alta-card-header">
+
+                                <div class="alta-icono">
+                                    <i class="bi bi-image"></i>
+                                </div>
+
+                                <div>
+
+                                    <h2>Portada del libro</h2>
+
+                                    <p>Vista previa del producto.</p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Vista previa -->
+
+                            <div class="portada-preview">
+
+                                <div id="portadaPlaceholder"
+                                    class="portada-placeholder">
+
+                                    <i class="bi bi-book-half"></i>
+
+                                    <span>Sin portada</span>
+
+                                </div>
+
+                                <img id="previewImagen"
+                                    alt="Vista previa de la portada"
+                                    hidden>
+
+                            </div>
+
+
+                            <!-- Información dinámica -->
+
+                            <div class="libro-preview-info">
+
+                                <h3 id="previewTitulo">
+                                    Título del libro
+                                </h3>
+
+                                <p id="previewAutor">
+                                    Nombre del autor
+                                </p>
+
+                                <strong id="previewPrecio">
+                                    $0.00 MXN
+                                </strong>
+
+                            </div>
+
+
+                            <!-- Cargar imagen -->
+
+                            <label for="imagen"
+                                class="alta-upload">
+
+                                <i class="bi bi-cloud-arrow-up"></i>
+
+                                <strong>
+                                    Seleccionar imagen
+                                </strong>
+
+                                <span>
+                                    Formatos JPG, PNG o WEBP
+                                </span>
+
+                            </label>
+
+                            <input type="file"
+                                id="imagen"
+                                class="visually-hidden"
+                                accept="image/jpeg,image/png,image/webp">
+
+                            <p id="nombreArchivo"
+                            class="nombre-archivo">
+
+                                Ningún archivo seleccionado
+
+                            </p>
+
+
+                            <!-- Quitar imagen -->
+
+                            <button type="button"
+                                    id="quitarImagen"
+                                    class="btn-quitar-imagen"
+                                    hidden>
+
+                                <i class="bi bi-trash"></i>
+
+                                Quitar imagen
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= ACCIONES ================= -->
+
+                <div class="alta-acciones">
+
+                    <a href="catalogo.html"
+                    class="alta-btn-cancelar">
+
+                        Cancelar
+
+                    </a>
+
+                    <button type="reset"
+                            class="alta-btn-limpiar">
+
+                        <i class="bi bi-arrow-counterclockwise"></i>
+
+                        Limpiar
+
+                    </button>
+
+                    <button type="submit"
+                            class="alta-btn-guardar">
+
+                        <i class="bi bi-check-circle"></i>
+
+                        Guardar libro
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= MODAL DE MENSAJES ================= -->
+
+    <div id="modalMensaje" class="modal-mensaje">
+
+        <div class="modal-contenido">
+
+            <div class="alta-modal-icono">
+
+                <i class="bi bi-info-circle"></i>
+
+            </div>
+
+            <h3>Librería Fantasy</h3>
+
+            <p id="textoModal"></p>
+
+            <button type="button"
+                    class="alta-btn-guardar"
+                    onclick="cerrarModal()">
+
+                Aceptar
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="fantasy-footer">
+
+        <div class="container">
+
+            <div class="row g-5">
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="footer-marca">
+                        <img src="imagenes/logo.png" alt="Fantasy">
+                        <span>FANTASY</span>
+                    </div>
+
+                    <p>
+                        Más que una librería, un espacio donde
+                        las historias cobran vida y la imaginación
+                        no tiene límites.
+                    </p>
+
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+
+                    <h3>Explorar</h3>
+
+                    <a href="index.html">Inicio</a>
+                    <a href="catalogo.html">Catálogo</a>
+                    <a href="buscar.html">Buscar libros</a>
+                    <a href="carrito.html">Mi carrito</a>
+                    <a href="sitiomapa.html">Mapa del sitio</a>
+
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+
+                    <h3>Atención al cliente</h3>
+
+                    <p>
+                        <i class="bi bi-envelope"></i>
+                        soporte@libreria.com
+                    </p>
+
+                    <p>
+                        <i class="bi bi-telephone"></i>
+                        +52 55 1234 5678
+                    </p>
+
+                    <p>
+                        <i class="bi bi-clock"></i>
+                        Lun - Vie / 9:00 - 18:00
+                    </p>
+
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+
+                    <h3>Síguenos</h3>
+
+                    <div class="redes-sociales">
+                        <span aria-label="Facebook">
+                            <i class="bi bi-facebook"></i>
+                        </span>
+
+                        <span aria-label="Instagram">
+                            <i class="bi bi-instagram"></i>
+                        </span>
+
+                        <span aria-label="X">
+                            <i class="bi bi-twitter-x"></i>
+                        </span>
+                    </div>
+
                 </div>
 
             </div>
-        </div>
-    </div>
-    <!-- MODAL -->
-    <div id="modalMensaje" class="modal-mensaje">
-    <div class="modal-contenido">
-        <p id="textoModal"></p>
-        <button onclick="cerrarModal()">Aceptar</button>
-    </div>
-    </div>
 
-    <!-- PIE DE PAGINA -->
-    <footer class="footer">
-        <div class="footer-contenido">
-
-            <div class="footer-seccion">
-            <h3>Librería Online</h3>
-            <p>Tu tienda de libros favorita. Encuentra clásicos, novelas, ciencia ficción y más.</p>
-            </div>
-
-            <div class="footer-seccion">
-            <h3>Atención al Cliente</h3>
-            <p>📧 soporte@libreria.com</p>
-            <p>📞 +52 55 1234 5678</p>
-            <p>Lun - Vie / 9:00 - 18:00</p>
-            </div>
-
-            <div class="footer-seccion">
-            <h3>Síguenos</h3>
-            <p>Facebook</p>
-            <p>Instagram</p>
-            <p>Twitter</p>
+            <div class="fantasy-footer-copy">
+                © 2026 Librería Fantasy —
+                Todos los derechos reservados.
             </div>
 
         </div>
 
-        <div class="footer-copy">
-            © 2026 Librería Online — Todos los derechos reservados
-        </div>
     </footer>
-    <!-- JS -->
+
+
+    <!-- ================= SCRIPTS ================= -->
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/login.js"></script>
     <script src="js/altaProducto.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/login.js"></script>
+    <script src="js/altaProducto.js"></script>
+    <script src="js/vistaPreviaLibro.js"></script>
+    <script>
+
+        document.getElementById("formAltaProducto")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                AddLibro();
+
+            });
+
+    </script>
 </body>
 </html>

@@ -1,0 +1,1075 @@
+
+/* =========================================
+   FANTASY - HISTORIAL DE COMPRAS
+========================================= */
+
+.historial-page {
+    --historial-negro: #111111;
+    --historial-dorado: #F5C542;
+    --historial-oro: #B58B35;
+    --historial-marfil: #F5EFE3;
+    --historial-fondo: #F8F9FA;
+    --historial-blanco: #FFFFFF;
+    --historial-gris: #777777;
+    --historial-borde: #E5E5E5;
+
+    background: var(--historial-fondo);
+
+    font-family: 'Poppins', sans-serif;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.historial-page [hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   BREADCRUMBS
+========================================= */
+
+.historial-page .historial-breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding: 22px 0;
+
+    font-size: 12px;
+    color: #888;
+}
+
+.historial-page .historial-breadcrumbs a {
+    color: #666;
+
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+.historial-page .historial-breadcrumbs a:hover {
+    color: var(--historial-oro);
+}
+
+.historial-page .historial-breadcrumbs > i {
+    font-size: 10px;
+    color: #AAA;
+}
+
+.historial-page .historial-breadcrumbs .actual {
+    color: #947026;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.historial-page .historial-hero {
+    position: relative;
+
+    padding: 50px 20px;
+
+    background:
+        radial-gradient(
+            ellipse at top center,
+            rgba(181, 139, 53, 0.25),
+            transparent 70%
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.92),
+            rgba(0, 0, 0, 0.80)
+        ),
+        url("../imagenes/fondo1.png");
+
+    background-size: cover;
+    background-position: center;
+
+    color: var(--historial-marfil);
+
+    text-align: center;
+
+    overflow: hidden;
+}
+
+.historial-page .historial-hero-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 75px;
+    height: 75px;
+
+    margin: 0 auto 22px;
+
+    background: rgba(245, 197, 66, 0.08);
+
+    border: 1px solid rgba(212, 180, 119, 0.35);
+    border-radius: 20px;
+
+    color: #D4B477;
+
+    font-size: 35px;
+
+    box-shadow: 0 0 30px rgba(245, 197, 66, 0.08);
+}
+
+.historial-page .historial-etiqueta {
+    color: #D4B477;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    letter-spacing: 4px;
+}
+
+.historial-page .historial-hero h1 {
+    font-family: 'Cinzel', serif;
+
+    font-size: clamp(30px, 5vw, 50px);
+    font-weight: 700;
+
+    color: var(--historial-marfil);
+
+    margin: 18px 0;
+}
+
+.historial-page .historial-hero h1 span {
+    color: var(--historial-dorado);
+}
+
+.historial-page .historial-hero p {
+    color: #D2C8B5;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   ORNAMENTOS
+========================================= */
+
+.historial-page .historial-ornamento {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-top: 25px;
+
+    color: #D4B477;
+}
+
+.historial-page .historial-ornamento span {
+    width: 55px;
+    height: 1px;
+
+    background: #D4B477;
+}
+
+
+/* =========================================
+   CONTENIDO PRINCIPAL
+========================================= */
+
+.historial-page .historial-main {
+    width: 100%;
+    max-width: none;
+
+    min-height: 60vh;
+
+    padding: 45px 0 65px;
+    margin: 0;
+
+    background: transparent;
+
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.historial-page .historial-main > .container {
+    max-width: 1100px;
+}
+
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+.historial-page .historial-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    margin-bottom: 35px;
+}
+
+.historial-page .historial-subtitulo {
+    color: #947026;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 3px;
+}
+
+.historial-page .historial-encabezado h2 {
+    font-family: 'Cinzel', serif;
+
+    font-size: clamp(25px, 4vw, 35px);
+    font-weight: 700;
+
+    color: #111;
+
+    text-align: left;
+
+    margin: 12px 0;
+}
+
+.historial-page .historial-encabezado p {
+    color: #777;
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   BOTÓN EXPLORAR
+========================================= */
+
+.historial-page .historial-btn-explorar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 14px 22px;
+
+    background: var(--historial-dorado);
+    color: #111;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.historial-page .historial-btn-explorar:hover {
+    background: #E8B631;
+    color: #111;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 20px rgba(245, 197, 66, 0.25);
+}
+
+
+/* =========================================
+   LISTA DE COMPRAS
+========================================= */
+
+.historial-page #listaHistorial {
+    display: flex;
+    flex-direction: column;
+
+    gap: 25px;
+
+    width: 100%;
+    max-width: none;
+
+    padding: 0;
+    margin: 0;
+
+    background: transparent;
+}
+
+
+/* =========================================
+   TARJETAS GENERADAS DINÁMICAMENTE
+========================================= */
+
+.historial-page #listaHistorial > .card,
+.historial-page #listaHistorial > .historial-card,
+.historial-page #listaHistorial > .pedido-card,
+.historial-page #listaHistorial > .compra-card,
+.historial-page #listaHistorial > .historial-item {
+    width: 100%;
+
+    background: white;
+
+    border: 1px solid var(--historial-borde);
+    border-radius: 16px;
+
+    margin: 0 !important;
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.04);
+
+    overflow: hidden;
+
+    transition: 0.3s ease;
+
+    animation: historialEntrada 0.6s ease;
+}
+
+.historial-page #listaHistorial > .card:hover,
+.historial-page #listaHistorial > .historial-card:hover,
+.historial-page #listaHistorial > .pedido-card:hover,
+.historial-page #listaHistorial > .compra-card:hover {
+    border-color: #D4B477;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+}
+
+
+/* =========================================
+   ENCABEZADO DEL PEDIDO
+========================================= */
+
+.historial-page #listaHistorial .card-header,
+.historial-page .pedido-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    padding: 22px 25px;
+
+    background: linear-gradient(
+        135deg,
+        #FFFCF4,
+        #F5EFE3
+    );
+
+    border-bottom: 1px solid #E5D4AE;
+
+    color: #80601F;
+}
+
+.historial-page .pedido-identificacion {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+}
+
+.historial-page .pedido-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    background: #F5E8C5;
+
+    color: #A47A23;
+
+    border-radius: 10px;
+
+    font-size: 23px;
+}
+
+.historial-page .pedido-identificacion small,
+.historial-page .pedido-fecha small {
+    display: block;
+
+    color: #947026;
+
+    font-size: 10px;
+
+    margin-bottom: 5px;
+}
+
+.historial-page .pedido-identificacion strong {
+    color: #333;
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.historial-page .pedido-fecha {
+    text-align: right;
+}
+
+.historial-page .pedido-fecha span {
+    color: #555;
+
+    font-size: 12px;
+}
+
+
+/* =========================================
+   CUERPO DEL PEDIDO
+========================================= */
+
+.historial-page #listaHistorial .card-body,
+.historial-page .pedido-body {
+    padding: 25px;
+}
+
+.historial-page #listaHistorial h3,
+.historial-page #listaHistorial h4,
+.historial-page #listaHistorial h5 {
+    font-family: 'Cinzel', serif;
+
+    font-weight: 700;
+
+    color: #333;
+
+    text-align: left;
+}
+
+.historial-page #listaHistorial p {
+    color: #777;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+.historial-page #listaHistorial hr {
+    border: 0;
+    border-top: 1px solid #DDD;
+
+    opacity: 1;
+
+    margin: 20px 0;
+}
+
+
+/* =========================================
+   LIBROS DEL PEDIDO
+========================================= */
+
+.historial-page .pedido-productos {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+.historial-page .pedido-producto,
+.historial-page .historial-producto,
+.historial-page #listaHistorial .carrito-item {
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 15px 0;
+
+    border-bottom: 1px solid #EEEEEE;
+}
+
+.historial-page #listaHistorial img {
+    width: 70px;
+    height: 100px;
+
+    flex-shrink: 0;
+
+    padding: 5px;
+
+    object-fit: contain;
+
+    background: #F5EFE3;
+
+    border-radius: 7px;
+}
+
+.historial-page .pedido-producto-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.historial-page .pedido-producto-info h4 {
+    font-family: 'Cinzel', serif;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    margin: 0 0 8px;
+}
+
+.historial-page .pedido-producto-info p {
+    color: #777;
+
+    font-size: 12px;
+
+    margin: 0 0 5px;
+}
+
+.historial-page .pedido-cantidad {
+    color: #888;
+
+    font-size: 11px;
+}
+
+.historial-page .pedido-precio {
+    color: #947026;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   LISTAS DE PRODUCTOS
+========================================= */
+
+.historial-page #listaHistorial .list-group-item {
+    padding: 15px;
+
+    background: transparent;
+
+    border-color: #EEEEEE;
+
+    color: #555;
+
+    font-size: 13px;
+}
+
+.historial-page #listaHistorial ul:not(.list-group) {
+    padding-left: 22px;
+
+    margin: 15px 0;
+}
+
+.historial-page #listaHistorial ul:not(.list-group) li {
+    padding: 10px 0;
+
+    color: #555;
+
+    font-size: 13px;
+}
+
+.historial-page #listaHistorial ul li::marker {
+    color: #B58B35;
+}
+
+
+/* =========================================
+   TOTAL DEL PEDIDO
+========================================= */
+
+.historial-page .pedido-footer,
+.historial-page #listaHistorial .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    padding: 22px 25px;
+
+    background: #FAFAFA;
+
+    border-top: 1px solid #EEEEEE;
+}
+
+.historial-page .pedido-total small {
+    display: block;
+
+    color: #888;
+
+    font-size: 11px;
+
+    margin-bottom: 6px;
+}
+
+.historial-page .pedido-total strong,
+.historial-page .total-compra,
+.historial-page .historial-total {
+    color: #947026;
+
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.historial-page .pedido-total .moneda {
+    color: #947026;
+
+    font-size: 11px;
+
+    margin-left: 5px;
+}
+
+
+/* =========================================
+   ESTADO DE COMPRA
+========================================= */
+
+.historial-page .pedido-estado {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 9px 14px;
+
+    background: #E8F3EC;
+
+    color: #39704D;
+
+    border: 1px solid #CBE2D2;
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.historial-page .pedido-estado i {
+    font-size: 14px;
+}
+
+
+/* =========================================
+   HISTORIAL VACÍO
+========================================= */
+
+.historial-page .historial-vacio {
+    padding: 65px 25px;
+
+    background: white;
+
+    border: 1px solid var(--historial-borde);
+    border-radius: 18px;
+
+    text-align: center;
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.04);
+
+    animation: historialEntrada 0.6s ease;
+}
+
+.historial-page .historial-vacio-icono {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 120px;
+    height: 120px;
+
+    margin: 0 auto 30px;
+
+    background: #FFF8E7;
+
+    border: 1px solid #E8D9B6;
+    border-radius: 50%;
+
+    color: #B58B35;
+
+    font-size: 55px;
+}
+
+.historial-page .historial-vacio-icono span {
+    position: absolute;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 45px;
+    height: 45px;
+
+    right: -5px;
+    bottom: 0;
+
+    background: #111;
+
+    color: #F5C542;
+
+    border: 3px solid white;
+    border-radius: 50%;
+
+    font-size: 20px;
+}
+
+.historial-page .historial-vacio h2 {
+    font-family: 'Cinzel', serif;
+
+    font-size: 28px;
+    font-weight: 700;
+
+    color: #222;
+
+    margin: 18px 0;
+}
+
+.historial-page .historial-vacio p {
+    max-width: 450px;
+
+    margin: 0 auto 25px;
+
+    color: #888;
+
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   REGRESAR AL CARRITO
+========================================= */
+
+.historial-page .historial-regresar {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 25px;
+
+    color: #947026;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.historial-page .historial-regresar:hover {
+    color: #111;
+
+    transform: translateX(-4px);
+}
+
+
+/* =========================================
+   BANNER PROMOCIONAL
+========================================= */
+
+.historial-page .historial-banner {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 25px;
+
+    padding: 35px;
+
+    margin-top: 40px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.92),
+            rgba(0, 0, 0, 0.75)
+        ),
+        url("../imagenes/fondo3.png");
+
+    background-size: cover;
+    background-position: center;
+
+    border: 1px solid #B58B35;
+    border-radius: 16px;
+
+    color: #F5EFE3;
+}
+
+.historial-page .historial-banner-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 70px;
+    height: 70px;
+
+    flex-shrink: 0;
+
+    background: rgba(212, 180, 119, 0.08);
+
+    border: 1px solid rgba(212, 180, 119, 0.35);
+    border-radius: 15px;
+
+    color: #D4B477;
+
+    font-size: 32px;
+}
+
+.historial-page .historial-banner-texto {
+    flex: 1;
+    min-width: 180px;
+}
+
+.historial-page .historial-banner-texto > span {
+    color: #D4B477;
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+}
+
+.historial-page .historial-banner h3 {
+    font-family: 'Cinzel', serif;
+
+    font-size: 24px;
+    font-weight: 600;
+
+    color: #F5EFE3;
+
+    text-align: left;
+
+    margin: 12px 0;
+}
+
+.historial-page .historial-banner p {
+    color: #C5BBA8;
+
+    font-size: 12px;
+    line-height: 1.8;
+
+    margin: 0;
+}
+
+.historial-page .historial-banner-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 13px 20px;
+
+    background: transparent;
+
+    color: #F5C542;
+
+    border: 1px solid #B58B35;
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.historial-page .historial-banner-btn:hover {
+    background: #F5C542;
+
+    color: #111;
+}
+
+
+/* =========================================
+   FRASE DECORATIVA
+========================================= */
+
+.historial-page .historial-frase {
+    padding: 30px 15px 0;
+
+    margin-top: 20px;
+
+    text-align: center;
+}
+
+.historial-page .historial-frase p {
+    font-family: 'Cinzel', serif;
+
+    font-size: 20px;
+    font-weight: 600;
+
+    color: #806A39;
+
+    margin: 20px 0 10px;
+}
+
+.historial-page .historial-frase small {
+    color: #A48A52;
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+}
+
+
+/* =========================================
+   ANIMACIONES
+========================================= */
+
+@keyframes historialEntrada {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+.historial-page a:focus-visible,
+.historial-page button:focus-visible {
+    outline: 2px solid #B58B35;
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 767px) {
+
+    .historial-page .historial-hero {
+        padding: 35px 15px;
+    }
+
+    .historial-page .historial-hero h1 {
+        font-size: 30px;
+    }
+
+    .historial-page .historial-hero-icono {
+        width: 60px;
+        height: 60px;
+
+        font-size: 28px;
+    }
+
+    .historial-page .historial-etiqueta {
+        font-size: 10px;
+
+        letter-spacing: 2px;
+    }
+
+    .historial-page .historial-main {
+        padding: 30px 0 45px;
+    }
+
+    .historial-page .historial-encabezado {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .historial-page .historial-encabezado
+    .historial-btn-explorar {
+        width: 100%;
+    }
+
+    .historial-page .pedido-header,
+    .historial-page #listaHistorial .card-header {
+        padding: 18px;
+    }
+
+    .historial-page .pedido-fecha {
+        text-align: left;
+    }
+
+    .historial-page .pedido-body,
+    .historial-page #listaHistorial .card-body {
+        padding: 18px;
+    }
+
+    .historial-page .pedido-producto {
+        gap: 12px;
+
+        flex-wrap: wrap;
+    }
+
+    .historial-page #listaHistorial img {
+        width: 50px;
+        height: 75px;
+    }
+
+    .historial-page .pedido-producto-info h4 {
+        font-size: 14px;
+    }
+
+    .historial-page .pedido-precio {
+        font-size: 14px;
+    }
+
+    .historial-page .pedido-footer,
+    .historial-page #listaHistorial .card-footer {
+        padding: 18px;
+    }
+
+    .historial-page .pedido-total strong {
+        font-size: 21px;
+    }
+
+    .historial-page .historial-vacio {
+        padding: 40px 20px;
+    }
+
+    .historial-page .historial-vacio h2 {
+        font-size: 22px;
+    }
+
+    .historial-page .historial-banner {
+        padding: 25px 20px;
+
+        flex-direction: column;
+
+        text-align: center;
+    }
+
+    .historial-page .historial-banner h3 {
+        font-size: 20px;
+
+        text-align: center;
+    }
+
+    .historial-page .historial-banner-btn {
+        width: 100%;
+    }
+
+    .historial-page .historial-frase p {
+        font-size: 17px;
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .historial-page *,
+    .historial-page *::before,
+    .historial-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}

@@ -1,0 +1,716 @@
+
+/* =========================================
+   LIBRERÍA FANTASY - HOME
+========================================= */
+
+.home-page {
+    --fantasy-negro: #000000;
+    --fantasy-carbon: #111111;
+    --fantasy-dorado: #f5c542;
+    --fantasy-dorado-oscuro: #b58b35;
+    --fantasy-blanco: #ffffff;
+    --fantasy-fondo: #f8f9fa;
+    --fantasy-texto: #666666;
+
+    margin: 0;
+    padding-top: 80px;
+    background: var(--fantasy-fondo);
+    color: #222;
+    overflow-x: hidden;
+}
+
+.home-page * {
+    font-family: 'Poppins', sans-serif;
+}
+
+.home-page h1,
+.home-page h2,
+.home-page h3 {
+    font-family: 'Cinzel', serif;
+}
+
+.home-page a {
+    text-decoration: none;
+}
+
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.home-page .fantasy-navbar {
+    min-height: 80px;
+    background: #000 !important;
+    border-bottom: 1px solid rgba(245, 197, 66, 0.2);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.home-page .fantasy-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.home-page .fantasy-brand img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.home-page .brand-text {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.home-page .brand-text span {
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--fantasy-dorado);
+}
+
+.home-page .brand-text small {
+    color: #ddd;
+    font-size: 9px;
+    letter-spacing: 6px;
+}
+
+.home-page .fantasy-navbar .nav-link {
+    color: #ddd !important;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 12px 13px;
+    border-radius: 6px;
+    transition: 0.3s ease;
+}
+
+.home-page .fantasy-navbar .nav-link i {
+    margin-right: 4px;
+}
+
+.home-page .fantasy-navbar .nav-link:hover,
+.home-page .fantasy-navbar .nav-link.active {
+    color: var(--fantasy-dorado) !important;
+    background: rgba(245, 197, 66, 0.08);
+}
+
+.home-page .navbar-toggler {
+    background: transparent;
+    border: 1px solid #555;
+}
+
+.home-page .btn-salir {
+    background: transparent;
+    color: var(--fantasy-dorado);
+    border: 1px solid var(--fantasy-dorado);
+    border-radius: 7px;
+    padding: 9px 15px;
+    margin-left: 10px;
+    font-size: 13px;
+}
+
+.home-page .btn-salir:hover {
+    background: var(--fantasy-dorado);
+    color: #111;
+}
+
+
+/* =========================================
+   HERO Y CARRUSEL
+========================================= */
+
+.home-page .fantasy-hero {
+    position: relative;
+    height: 78vh;
+    min-height: 540px;
+    max-height: 850px;
+    overflow: hidden;
+    background: #111;
+}
+
+.home-page .fantasy-carousel,
+.home-page .fantasy-carousel .carousel-inner,
+.home-page .fantasy-carousel .carousel-item {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.home-page .fantasy-carousel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.home-page .fantasy-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.94) 0%,
+        rgba(0, 0, 0, 0.75) 35%,
+        rgba(0, 0, 0, 0.35) 70%,
+        rgba(0, 0, 0, 0.15) 100%
+    );
+
+    pointer-events: none;
+}
+
+.home-page .fantasy-hero-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+}
+
+.home-page .hero-text {
+    max-width: 680px;
+    pointer-events: auto;
+    animation: fantasyEntrada 1s ease;
+}
+
+.home-page .hero-etiqueta {
+    display: inline-block;
+    color: var(--fantasy-dorado);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 500;
+    margin-bottom: 22px;
+}
+
+.home-page .hero-text h1 {
+    color: white;
+    text-align: left;
+    font-size: clamp(42px, 6vw, 82px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 24px;
+}
+
+.home-page .hero-text h1 span {
+    font-family: 'Cinzel', serif;
+    color: var(--fantasy-dorado);
+}
+
+.home-page .hero-text p {
+    color: #ddd;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.9;
+    max-width: 500px;
+    margin-bottom: 32px;
+}
+
+.home-page .hero-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.home-page .carousel-indicators {
+    z-index: 3;
+    margin-bottom: 25px;
+}
+
+.home-page .carousel-indicators button {
+    width: 25px;
+    height: 4px;
+    border: 0;
+    border-radius: 10px;
+    padding: 0;
+    background-color: white;
+}
+
+.home-page .carousel-indicators .active {
+    background-color: var(--fantasy-dorado);
+    width: 40px;
+}
+
+
+/* =========================================
+   BOTONES
+========================================= */
+
+.home-page .btn-dorado,
+.home-page .btn-transparente {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px 25px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 7px;
+    transition: 0.3s ease;
+}
+
+.home-page .btn-dorado {
+    background: var(--fantasy-dorado);
+    color: #111;
+    border: 1px solid var(--fantasy-dorado);
+}
+
+.home-page .btn-dorado:hover {
+    background: #ffda70;
+    color: #111;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(245, 197, 66, 0.25);
+}
+
+.home-page .btn-transparente {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    backdrop-filter: blur(8px);
+}
+
+.home-page .btn-transparente:hover {
+    border-color: var(--fantasy-dorado);
+    color: var(--fantasy-dorado);
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   BENEFICIOS
+========================================= */
+
+.home-page .fantasy-beneficios {
+    background: var(--fantasy-carbon);
+    padding: 28px 0;
+    border-bottom: 2px solid var(--fantasy-dorado);
+}
+
+.home-page .beneficio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+
+.home-page .beneficio > i {
+    color: var(--fantasy-dorado);
+    font-size: 32px;
+}
+
+.home-page .beneficio h3 {
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    font-size: 14px;
+    text-align: left;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.home-page .beneficio p {
+    color: #aaa;
+    font-size: 11px;
+    margin: 0;
+}
+
+
+/* =========================================
+   TÍTULOS DE SECCIÓN
+========================================= */
+
+.home-page .titulo-seccion {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.home-page .titulo-seccion > span {
+    color: #96701f;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.home-page .titulo-seccion h2 {
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 700;
+    margin: 12px 0 15px;
+    color: #111;
+}
+
+.home-page .titulo-seccion p {
+    color: var(--fantasy-texto);
+    font-size: 14px;
+}
+
+
+/* =========================================
+   ACCESOS RÁPIDOS
+========================================= */
+
+.home-page .fantasy-accesos {
+    padding: 85px 0;
+    background: var(--fantasy-fondo);
+}
+
+.home-page .acceso-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    background: white;
+    padding: 40px 28px;
+    border: 1px solid #e8e8e8;
+    border-radius: 15px;
+    text-align: center;
+    color: #222;
+    transition: 0.3s ease;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+}
+
+.home-page .acceso-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--fantasy-dorado);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+.home-page .acceso-icono {
+    width: 75px;
+    height: 75px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff8e5;
+    color: #a47a23;
+    font-size: 32px;
+    margin-bottom: 25px;
+    transition: 0.3s ease;
+}
+
+.home-page .acceso-card:hover .acceso-icono {
+    background: var(--fantasy-dorado);
+    color: #111;
+}
+
+.home-page .acceso-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.home-page .acceso-card p {
+    color: var(--fantasy-texto);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.home-page .acceso-link {
+    color: #947026;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: auto;
+}
+
+.home-page .acceso-link i {
+    margin-left: 8px;
+}
+
+
+/* =========================================
+   GÉNEROS LITERARIOS
+========================================= */
+
+.home-page .fantasy-generos {
+    background: white;
+    padding: 75px 0;
+}
+
+.home-page .genero-card {
+    display: block;
+    height: 100%;
+    background: #fafafa;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    text-align: center;
+    padding: 35px 15px;
+    transition: 0.3s ease;
+}
+
+.home-page .genero-card > i {
+    display: inline-block;
+    color: var(--fantasy-dorado-oscuro);
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.home-page .genero-card h3 {
+    color: #222;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.home-page .genero-card p {
+    color: #777;
+    font-size: 12px;
+    margin: 10px 0 0;
+}
+
+.home-page .genero-card:hover {
+    background: #151515;
+    border-color: var(--fantasy-dorado);
+    transform: translateY(-5px);
+}
+
+.home-page .genero-card:hover h3 {
+    color: var(--fantasy-dorado);
+}
+
+.home-page .genero-card:hover p {
+    color: #ccc;
+}
+
+
+/* =========================================
+   BANNER PROMOCIONAL
+========================================= */
+
+.home-page .fantasy-banner {
+    position: relative;
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.85),
+            rgba(0, 0, 0, 0.85)
+        ),
+        url("../imagenes/fondo3.png") center / cover;
+
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.home-page .fantasy-banner > .container > i {
+    color: var(--fantasy-dorado);
+    font-size: 42px;
+}
+
+.home-page .fantasy-banner h2 {
+    color: var(--fantasy-dorado);
+    font-size: clamp(25px, 4vw, 38px);
+    margin: 20px 0;
+}
+
+.home-page .fantasy-banner p {
+    color: #ddd;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.home-page .fantasy-footer {
+    background: #0c0c0c;
+    color: #aaa;
+    padding: 65px 0 20px;
+    border-top: 1px solid #333;
+}
+
+.home-page .footer-marca {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.home-page .footer-marca img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.home-page .footer-marca span {
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    color: var(--fantasy-dorado);
+    letter-spacing: 3px;
+}
+
+.home-page .fantasy-footer h3 {
+    color: var(--fantasy-dorado);
+    font-size: 16px;
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+.home-page .fantasy-footer p,
+.home-page .fantasy-footer a {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.home-page .fantasy-footer a {
+    display: block;
+    margin-bottom: 10px;
+    transition: 0.3s;
+}
+
+.home-page .fantasy-footer a:hover {
+    color: var(--fantasy-dorado);
+    transform: translateX(4px);
+}
+
+.home-page .fantasy-footer p i {
+    color: var(--fantasy-dorado);
+    margin-right: 8px;
+}
+
+.home-page .redes-sociales {
+    display: flex;
+    gap: 10px;
+}
+
+.home-page .redes-sociales span {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #444;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--fantasy-dorado);
+}
+
+.home-page .fantasy-footer-copy {
+    border-top: 1px solid #333;
+    padding-top: 25px;
+    margin-top: 45px;
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+}
+
+
+/* =========================================
+   ANIMACIONES Y ACCESIBILIDAD
+========================================= */
+
+@keyframes fantasyEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.home-page a:focus-visible,
+.home-page button:focus-visible {
+    outline: 3px solid #b58b35;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-page *,
+    .home-page *::before,
+    .home-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 991px) {
+
+    .home-page .fantasy-navbar .navbar-collapse {
+        padding: 20px 0;
+    }
+
+    .home-page .fantasy-navbar .nav-link {
+        padding: 12px;
+    }
+
+    .home-page .btn-salir {
+        margin: 10px 0 0;
+        width: 100%;
+    }
+
+    .home-page .fantasy-hero {
+        height: 70vh;
+    }
+}
+
+@media (max-width: 767px) {
+
+    .home-page .fantasy-hero {
+        min-height: 560px;
+    }
+
+    .home-page .fantasy-overlay {
+        background: rgba(0, 0, 0, 0.72);
+    }
+
+    .home-page .hero-text {
+        width: 100%;
+        text-align: center;
+    }
+
+    .home-page .hero-text h1 {
+        text-align: center;
+        font-size: 46px;
+    }
+
+    .home-page .hero-text p {
+        font-size: 14px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .home-page .hero-etiqueta {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .home-page .hero-acciones {
+        justify-content: center;
+    }
+
+    .home-page .beneficio {
+        justify-content: flex-start;
+        padding-left: 15px;
+    }
+
+    .home-page .fantasy-accesos,
+    .home-page .fantasy-generos {
+        padding: 55px 0;
+    }
+
+    .home-page .acceso-card {
+        padding: 30px 20px;
+    }
+
+    .home-page .genero-card h3 {
+        font-size: 15px;
+    }
+
+    .home-page .brand-text span {
+        font-size: 20px;
+    }
+
+    .home-page .fantasy-brand img {
+        width: 45px;
+        height: 45px;
+    }
+}

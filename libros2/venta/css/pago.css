@@ -1,0 +1,1320 @@
+
+/* =========================================
+   FANTASY - PANTALLA DE PAGO
+========================================= */
+
+.pago-page {
+    --pago-negro: #111111;
+    --pago-dorado: #F5C542;
+    --pago-oro: #B58B35;
+    --pago-marfil: #F5EFE3;
+    --pago-fondo: #F8F9FA;
+    --pago-blanco: #FFFFFF;
+    --pago-gris: #777777;
+    --pago-borde: #E5E5E5;
+
+    background: var(--pago-fondo);
+    font-family: 'Poppins', sans-serif;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.pago-page [hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   BREADCRUMBS
+========================================= */
+
+.pago-page .pago-breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding: 22px 0;
+
+    font-size: 12px;
+    color: #888;
+}
+
+.pago-page .pago-breadcrumbs a {
+    color: #666;
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.pago-page .pago-breadcrumbs a:hover {
+    color: var(--pago-oro);
+}
+
+.pago-page .pago-breadcrumbs > i {
+    font-size: 10px;
+    color: #AAA;
+}
+
+.pago-page .pago-breadcrumbs .actual {
+    color: #947026;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.pago-page .pago-hero {
+    padding: 45px 20px;
+
+    background:
+        radial-gradient(
+            ellipse at top center,
+            rgba(181, 139, 53, 0.25),
+            transparent 70%
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.92),
+            rgba(0, 0, 0, 0.80)
+        ),
+        url("../imagenes/fondo1.png");
+
+    background-size: cover;
+    background-position: center;
+
+    text-align: center;
+
+    color: var(--pago-marfil);
+}
+
+.pago-page .pago-hero-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 70px;
+    height: 70px;
+
+    margin: 0 auto 20px;
+
+    background: rgba(245, 197, 66, 0.08);
+
+    border: 1px solid rgba(212, 180, 119, 0.35);
+    border-radius: 18px;
+
+    color: #D4B477;
+
+    font-size: 32px;
+}
+
+.pago-page .pago-etiqueta {
+    color: #D4B477;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    letter-spacing: 3px;
+}
+
+.pago-page .pago-hero h1 {
+    font-family: 'Cinzel', serif;
+
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 700;
+
+    color: var(--pago-marfil);
+
+    margin: 18px 0 12px;
+}
+
+.pago-page .pago-hero h1 span {
+    color: var(--pago-dorado);
+}
+
+.pago-page .pago-hero p {
+    color: #D2C8B5;
+
+    font-size: 13px;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   ORNAMENTOS
+========================================= */
+
+.pago-page .pago-ornamento {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    margin: 22px 0;
+
+    color: #D4B477;
+}
+
+.pago-page .pago-ornamento span {
+    width: 50px;
+    height: 1px;
+
+    background: #D4B477;
+}
+
+
+/* =========================================
+   CONTENIDO PRINCIPAL
+========================================= */
+
+.pago-page .pago-main {
+    width: 100%;
+    max-width: none;
+
+    min-height: 65vh;
+
+    padding: 40px 0 70px;
+    margin: 0;
+
+    background: transparent;
+
+    border-radius: 0;
+    box-shadow: none;
+}
+
+
+/* =========================================
+   PROGRESO DE COMPRA
+========================================= */
+
+.pago-page .pago-progreso {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+
+    max-width: 650px;
+
+    margin: 0 auto 40px;
+}
+
+.pago-page .pago-paso {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 10px;
+
+    min-width: 90px;
+}
+
+.pago-page .paso-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    background: #E9E9E9;
+    color: #999;
+
+    border-radius: 50%;
+
+    font-size: 20px;
+}
+
+.pago-page .pago-paso span {
+    color: #999;
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.pago-page .pago-paso.completado .paso-icono {
+    background: #111;
+    color: #F5C542;
+}
+
+.pago-page .pago-paso.completado span {
+    color: #555;
+}
+
+.pago-page .pago-paso.activo .paso-icono {
+    background: var(--pago-dorado);
+    color: #111;
+
+    box-shadow: 0 0 0 5px rgba(245, 197, 66, 0.15);
+}
+
+.pago-page .pago-paso.activo span {
+    color: #947026;
+    font-weight: 600;
+}
+
+.pago-page .paso-linea {
+    flex: 1;
+
+    height: 2px;
+
+    margin-top: 24px;
+
+    background: #DDD;
+}
+
+.pago-page .paso-linea.completada {
+    background: #B58B35;
+}
+
+
+/* =========================================
+   PANELES
+========================================= */
+
+.pago-page .pago-panel {
+    width: 100%;
+
+    padding: 28px;
+
+    background: white;
+
+    border: 1px solid var(--pago-borde);
+    border-radius: 16px;
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.035);
+
+    animation: pagoEntrada 0.6s ease;
+}
+
+.pago-page #formPago {
+    width: 100%;
+    max-width: none;
+
+    padding: 0;
+    margin: 0;
+
+    background: transparent;
+
+    border: none;
+    box-shadow: none;
+}
+
+.pago-page .pago-panel-header {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    padding-bottom: 22px;
+    margin-bottom: 25px;
+
+    border-bottom: 1px solid #EEE;
+}
+
+.pago-page .pago-panel-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+
+    flex-shrink: 0;
+
+    background: #FFF5D8;
+    color: #A47A23;
+
+    border-radius: 12px;
+
+    font-size: 25px;
+}
+
+.pago-page .pago-panel-header h2 {
+    font-family: 'Cinzel', serif;
+
+    font-size: 19px;
+    font-weight: 700;
+
+    text-align: left;
+
+    color: #222;
+
+    margin: 0 0 6px;
+}
+
+.pago-page .pago-panel-header p {
+    color: #888;
+
+    font-size: 12px;
+
+    margin: 0;
+}
+
+
+/* =========================================
+   FORMULARIO
+========================================= */
+
+.pago-page .pago-field {
+    margin-bottom: 22px;
+}
+
+.pago-page .pago-field label {
+    display: block;
+
+    color: #333;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    margin-bottom: 10px;
+}
+
+.pago-page .pago-input {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 0 15px;
+
+    background: #FAFAFA;
+
+    border: 1px solid #DDD;
+    border-radius: 9px;
+
+    transition: 0.3s ease;
+}
+
+.pago-page .pago-input > i {
+    color: #B58B35;
+
+    font-size: 18px;
+
+    flex-shrink: 0;
+}
+
+.pago-page .pago-input input {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 15px 0;
+    margin: 0;
+
+    background: transparent;
+
+    border: none;
+    outline: none;
+    box-shadow: none;
+
+    color: #333;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+}
+
+.pago-page .pago-input input::placeholder {
+    color: #AAA;
+
+    font-size: 12px;
+}
+
+.pago-page .pago-input:focus-within {
+    background: white;
+
+    border-color: #B58B35;
+
+    box-shadow: 0 0 0 3px rgba(181, 139, 53, 0.12);
+}
+
+.pago-page .pago-error {
+    display: block;
+
+    color: #B33B3B;
+
+    font-size: 11px;
+
+    margin-top: 7px;
+}
+
+.pago-page .pago-error:empty {
+    display: none;
+}
+
+.pago-page .pago-input.input-error {
+    border-color: #D9534F;
+    background: #FFF8F8;
+}
+
+
+/* =========================================
+   TARJETA VISUAL
+========================================= */
+
+.pago-page .tarjeta-visual {
+    position: relative;
+
+    width: 100%;
+    max-width: 390px;
+
+    min-height: 220px;
+
+    padding: 25px;
+
+    margin: 0 auto 30px;
+
+    background:
+        radial-gradient(
+            ellipse at top right,
+            rgba(181, 139, 53, 0.30),
+            transparent 60%
+        ),
+        linear-gradient(
+            135deg,
+            #29231A,
+            #111111 65%
+        );
+
+    border: 1px solid #B58B35;
+    border-radius: 18px;
+
+    color: #D4B477;
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.20);
+
+    overflow: hidden;
+}
+
+.pago-page .tarjeta-visual::before {
+    content: "";
+
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    right: -100px;
+    bottom: -140px;
+
+    border: 1px solid rgba(212, 180, 119, 0.20);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 25px rgba(212, 180, 119, 0.04),
+        0 0 0 50px rgba(212, 180, 119, 0.03);
+
+    pointer-events: none;
+}
+
+.pago-page .tarjeta-header {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+}
+
+.pago-page .tarjeta-header span {
+    font-family: 'Cinzel', serif;
+
+    font-size: 20px;
+    font-weight: 600;
+
+    letter-spacing: 4px;
+}
+
+.pago-page .tarjeta-header i {
+    font-size: 25px;
+}
+
+.pago-page .tarjeta-chip {
+    display: flex;
+    flex-direction: column;
+
+    width: 43px;
+    height: 33px;
+
+    margin-bottom: 20px;
+
+    background: linear-gradient(
+        135deg,
+        #F5DE9B,
+        #B58B35
+    );
+
+    border: 1px solid #A47A23;
+    border-radius: 7px;
+
+    overflow: hidden;
+}
+
+.pago-page .tarjeta-chip span {
+    flex: 1;
+
+    border-bottom: 1px solid #A47A23;
+}
+
+.pago-page .tarjeta-chip span:last-child {
+    border-bottom: none;
+}
+
+.pago-page .tarjeta-numero {
+    position: relative;
+
+    color: #F5EFE3;
+
+    font-size: clamp(14px, 3vw, 20px);
+
+    letter-spacing: 2px;
+
+    margin-bottom: 25px;
+}
+
+.pago-page .tarjeta-footer {
+    position: relative;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 15px;
+}
+
+.pago-page .tarjeta-footer small {
+    display: block;
+
+    color: #BCA97D;
+
+    font-size: 8px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 7px;
+}
+
+.pago-page #previewNombre {
+    display: block;
+
+    color: #F5EFE3;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    text-transform: uppercase;
+
+    overflow-wrap: anywhere;
+}
+
+.pago-page .tarjeta-footer > i {
+    font-size: 28px;
+}
+
+
+/* =========================================
+   AVISO DE PAGO
+========================================= */
+
+.pago-page .pago-aviso {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 15px;
+
+    background: #FFFCF4;
+
+    border: 1px solid #E8D9B6;
+    border-radius: 9px;
+
+    color: #806A39;
+
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.pago-page .pago-aviso i {
+    font-size: 20px;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   RESUMEN DEL PEDIDO
+========================================= */
+
+.pago-page .pago-resumen-wrapper {
+    position: sticky;
+    top: 100px;
+}
+
+.pago-page #resumenPedido {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    width: 100%;
+
+    margin: 0;
+}
+
+.pago-page #resumenPedido .pedido-item,
+.pago-page #resumenPedido .resumen-item,
+.pago-page #resumenPedido .carrito-item {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 15px 0;
+
+    border-bottom: 1px solid #EEE;
+}
+
+.pago-page #resumenPedido img {
+    width: 60px;
+    height: 85px;
+
+    flex-shrink: 0;
+
+    object-fit: contain;
+
+    background: #F5EFE3;
+
+    border-radius: 6px;
+
+    padding: 5px;
+}
+
+.pago-page #resumenPedido h3,
+.pago-page #resumenPedido h4,
+.pago-page #resumenPedido h5 {
+    font-family: 'Cinzel', serif;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    color: #333;
+
+    text-align: left;
+
+    margin-bottom: 7px;
+}
+
+.pago-page #resumenPedido p {
+    color: #777;
+
+    font-size: 12px;
+
+    margin-bottom: 6px;
+}
+
+.pago-page .pago-separador {
+    height: 1px;
+
+    background: #EEE;
+
+    margin: 25px 0;
+}
+
+
+/* =========================================
+   TOTAL
+========================================= */
+
+.pago-page .pago-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-bottom: 25px;
+}
+
+.pago-page .pago-total > div:first-child span {
+    display: block;
+
+    color: #333;
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.pago-page .pago-total small {
+    display: block;
+
+    color: #888;
+
+    font-size: 10px;
+
+    margin-top: 5px;
+}
+
+.pago-page #totalPedido {
+    color: #947026;
+
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 700;
+
+    margin: 0;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   BOTÓN CONFIRMAR COMPRA
+========================================= */
+
+.pago-page .btn-confirmar-compra,
+.pago-page .btn-volver-tienda {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 100%;
+
+    padding: 16px 12px;
+
+    background: var(--pago-dorado);
+    color: #111;
+
+    border: none;
+    border-radius: 9px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.pago-page .btn-confirmar-compra:hover,
+.pago-page .btn-volver-tienda:hover {
+    background: #E8B631;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 25px rgba(245, 197, 66, 0.25);
+}
+
+.pago-page .btn-confirmar-compra:disabled {
+    background: #E5E5E5;
+    color: #888;
+
+    cursor: not-allowed;
+
+    transform: none;
+    box-shadow: none;
+}
+
+.pago-page .pago-confirmacion-info {
+    color: #888;
+
+    font-size: 10px;
+
+    text-align: center;
+
+    margin: 15px 0 0;
+}
+
+
+/* =========================================
+   SOPORTE
+========================================= */
+
+.pago-page .pago-soporte {
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 22px;
+
+    margin-top: 20px;
+
+    background: white;
+
+    border: 1px solid #E5E5E5;
+    border-radius: 12px;
+}
+
+.pago-page .pago-soporte > i {
+    color: #B58B35;
+
+    font-size: 30px;
+}
+
+.pago-page .pago-soporte strong {
+    color: #333;
+
+    font-size: 13px;
+}
+
+.pago-page .pago-soporte p {
+    color: #888;
+
+    font-size: 11px;
+
+    margin: 5px 0;
+}
+
+.pago-page .pago-soporte a {
+    color: #947026;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    text-decoration: none;
+}
+
+
+/* =========================================
+   FRASE DECORATIVA
+========================================= */
+
+.pago-page .pago-frase {
+    padding: 25px 20px;
+
+    margin-top: 20px;
+
+    background: linear-gradient(
+        135deg,
+        #FFFCF4,
+        #F5EFE3
+    );
+
+    border: 1px solid #E8D9B6;
+    border-radius: 12px;
+
+    text-align: center;
+}
+
+.pago-page .pago-frase i {
+    color: #B58B35;
+
+    font-size: 27px;
+}
+
+.pago-page .pago-frase p {
+    font-family: 'Cinzel', serif;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    line-height: 1.8;
+
+    color: #806A39;
+
+    margin: 12px 0;
+}
+
+.pago-page .pago-frase span {
+    color: #A48A52;
+
+    font-size: 9px;
+
+    letter-spacing: 3px;
+}
+
+
+/* =========================================
+   REGRESAR AL CARRITO
+========================================= */
+
+.pago-page .pago-regresar {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+
+    color: #947026;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    margin-top: 25px;
+
+    transition: 0.3s ease;
+}
+
+.pago-page .pago-regresar:hover {
+    color: #111;
+
+    transform: translateX(-4px);
+}
+
+
+/* =========================================
+   PANTALLA DE COMPRA EXITOSA
+========================================= */
+
+.pago-page .pantalla-exito {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.85);
+
+    backdrop-filter: blur(7px);
+
+    overflow-y: auto;
+}
+
+/* Clases opcionales para mostrar la pantalla */
+
+.pago-page .pantalla-exito.activa,
+.pago-page .pantalla-exito.mostrar,
+.pago-page .pantalla-exito.show {
+    display: flex;
+}
+
+.pago-page .exito-card {
+    position: relative;
+
+    width: 100%;
+    max-width: 480px;
+    max-height: calc(100dvh - 40px);
+
+    padding: 30px;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            rgba(181, 139, 53, 0.17),
+            transparent 60%
+        ),
+        #111111;
+
+    border: 1px solid #B58B35;
+    border-radius: 20px;
+
+    color: #F5EFE3;
+
+    text-align: center;
+
+    box-shadow: 0 0 50px rgba(181, 139, 53, 0.15);
+
+    overflow-y: auto;
+
+    animation: exitoEntrada 0.5s ease;
+}
+
+.pago-page .exito-logo img {
+    width: 90px;
+    height: 90px;
+
+    object-fit: contain;
+
+    filter: drop-shadow(
+        0 0 15px rgba(245, 197, 66, 0.20)
+    );
+}
+
+.pago-page .exito-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 85px;
+    height: 85px;
+
+    margin: 15px auto 25px;
+
+    background: rgba(245, 197, 66, 0.08);
+
+    border: 2px solid #F5C542;
+    border-radius: 50%;
+
+    color: #F5C542;
+
+    font-size: 42px;
+
+    box-shadow: 0 0 30px rgba(245, 197, 66, 0.15);
+
+    animation: exitoIcono 0.6s ease;
+}
+
+.pago-page .exito-etiqueta {
+    color: #D4B477;
+
+    font-size: 10px;
+    font-weight: 500;
+
+    letter-spacing: 4px;
+}
+
+.pago-page .exito-card h2 {
+    font-family: 'Cinzel', serif;
+
+    font-size: 26px;
+    font-weight: 700;
+
+    line-height: 1.5;
+
+    color: #F5EFE3;
+
+    margin: 15px 0;
+}
+
+.pago-page .exito-descripcion {
+    color: #C5BBA8;
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   NÚMERO DE ORDEN
+========================================= */
+
+.pago-page .exito-orden {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 20px;
+
+    margin-bottom: 25px;
+
+    background: rgba(212, 180, 119, 0.07);
+
+    border: 1px dashed #B58B35;
+    border-radius: 10px;
+}
+
+.pago-page .exito-orden i {
+    color: #D4B477;
+
+    font-size: 25px;
+}
+
+.pago-page .exito-orden > span {
+    color: #D4B477;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+}
+
+.pago-page #ordenGenerada {
+    color: #F5C542;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    margin: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.pago-page .exito-historial {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: 20px;
+
+    color: #D4B477;
+
+    font-size: 12px;
+
+    text-decoration: none;
+}
+
+.pago-page .exito-historial:hover {
+    color: #F5C542;
+}
+
+
+/* =========================================
+   ANIMACIONES
+========================================= */
+
+@keyframes pagoEntrada {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes exitoEntrada {
+
+    from {
+        opacity: 0;
+        transform: scale(0.90);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+@keyframes exitoIcono {
+
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+.pago-page button:focus-visible,
+.pago-page a:focus-visible {
+    outline: 2px solid #B58B35;
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 991px) {
+
+    .pago-page .pago-resumen-wrapper {
+        position: static;
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .pago-page .pago-hero {
+        padding: 35px 15px;
+    }
+
+    .pago-page .pago-hero h1 {
+        font-size: 30px;
+    }
+
+    .pago-page .pago-etiqueta {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .pago-page .pago-main {
+        padding: 30px 0 45px;
+    }
+
+    .pago-page .pago-panel {
+        padding: 20px;
+    }
+
+    .pago-page .pago-panel-header h2 {
+        font-size: 16px;
+    }
+
+    .pago-page .pago-panel-icono {
+        width: 45px;
+        height: 45px;
+
+        font-size: 21px;
+    }
+
+    .pago-page .pago-paso {
+        min-width: 75px;
+    }
+
+    .pago-page .pago-paso span {
+        font-size: 10px;
+    }
+
+    .pago-page .paso-icono {
+        width: 40px;
+        height: 40px;
+
+        font-size: 17px;
+    }
+
+    .pago-page .paso-linea {
+        margin-top: 20px;
+    }
+
+    .pago-page .tarjeta-visual {
+        min-height: 190px;
+
+        padding: 20px;
+    }
+
+    .pago-page .tarjeta-header span {
+        font-size: 17px;
+    }
+
+    .pago-page .tarjeta-numero {
+        letter-spacing: 1px;
+    }
+
+    .pago-page .exito-card {
+        padding: 25px 20px;
+    }
+
+    .pago-page .exito-card h2 {
+        font-size: 21px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pago-page *,
+    .pago-page *::before,
+    .pago-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}

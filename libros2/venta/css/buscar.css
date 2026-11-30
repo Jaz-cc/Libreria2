@@ -1,0 +1,1003 @@
+
+/* =========================================
+   FANTASY - BUSCADOR DE LIBROS
+========================================= */
+
+.buscar-page {
+
+    --buscar-negro: #111111;
+    --buscar-dorado: #F5C542;
+    --buscar-oro: #B58B35;
+    --buscar-marfil: #F5EFE3;
+    --buscar-fondo: #F8F9FA;
+    --buscar-blanco: #FFFFFF;
+    --buscar-gris: #777777;
+    --buscar-borde: #E5E5E5;
+
+    background: var(--buscar-fondo);
+    font-family: 'Poppins', sans-serif;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+}
+
+
+/* =========================================
+   BREADCRUMBS
+========================================= */
+
+.buscar-page .buscar-breadcrumbs {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding: 22px 0;
+
+    font-size: 12px;
+
+    color: #888;
+
+}
+
+.buscar-page .buscar-breadcrumbs a {
+
+    color: #666;
+
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+
+}
+
+.buscar-page .buscar-breadcrumbs a:hover {
+
+    color: var(--buscar-oro);
+
+}
+
+.buscar-page .buscar-breadcrumbs > i {
+
+    font-size: 10px;
+
+    color: #aaa;
+
+}
+
+.buscar-page .buscar-breadcrumbs .actual {
+
+    color: #947026;
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================
+   CONTENIDO PRINCIPAL
+========================================= */
+
+.buscar-page .buscar-main {
+
+    width: 100%;
+    max-width: none;
+
+    min-height: 65vh;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+
+    border-radius: 0;
+    box-shadow: none;
+
+}
+
+
+/* =========================================
+   HERO DEL BUSCADOR
+========================================= */
+
+.buscar-page .buscar-hero {
+
+    position: relative;
+
+    width: 100%;
+
+    padding: 65px 20px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.90),
+            rgba(0, 0, 0, 0.75)
+        ),
+
+        url("../imagenes/fondo1.png");
+
+    background-size: cover;
+    background-position: center;
+
+    text-align: center;
+
+    color: var(--buscar-marfil);
+
+    overflow: hidden;
+
+}
+
+
+/* Aura dorada */
+
+.buscar-page .buscar-hero-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: radial-gradient(
+
+        ellipse at top center,
+
+        rgba(245, 197, 66, 0.15),
+
+        transparent 65%
+
+    );
+
+    pointer-events: none;
+
+}
+
+.buscar-page .buscar-hero-contenido {
+
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 900px;
+
+    animation: buscarEntrada 0.7s ease;
+
+}
+
+
+/* =========================================
+   TEXTOS DEL HERO
+========================================= */
+
+.buscar-page .buscar-etiqueta {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: #D4B477;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    letter-spacing: 3px;
+
+}
+
+.buscar-page .buscar-hero h1 {
+
+    font-family: 'Cinzel', serif;
+
+    font-size: clamp(30px, 5vw, 52px);
+
+    font-weight: 700;
+
+    line-height: 1.3;
+
+    color: var(--buscar-marfil);
+
+    margin: 22px 0 15px;
+
+}
+
+.buscar-page .buscar-hero h1 span {
+
+    color: var(--buscar-dorado);
+
+    text-shadow: 0 0 25px #F5C54225;
+
+}
+
+.buscar-page .buscar-hero p {
+
+    color: #D2C8B5;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    margin-bottom: 30px;
+
+}
+
+
+/* =========================================
+   FORMULARIO DE BÚSQUEDA
+========================================= */
+
+.buscar-page .buscar-formulario {
+
+    width: 100%;
+
+    max-width: 700px;
+
+    margin: 0 auto;
+
+}
+
+.buscar-page .buscar-input-container {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 8px 8px 8px 20px;
+
+    background: white;
+
+    border: 2px solid transparent;
+
+    border-radius: 12px;
+
+    box-shadow: 0 12px 35px #0005;
+
+    transition: 0.3s ease;
+
+}
+
+.buscar-page .buscar-input-container:focus-within {
+
+    border-color: var(--buscar-dorado);
+
+    box-shadow: 0 0 25px #F5C54230;
+
+}
+
+.buscar-page .buscar-icono {
+
+    font-size: 21px;
+
+    color: var(--buscar-oro);
+
+    flex-shrink: 0;
+
+}
+
+.buscar-page #busqueda {
+
+    flex: 1;
+
+    width: 100%;
+
+    min-width: 0;
+
+    height: 50px;
+
+    padding: 0;
+
+    margin: 0;
+
+    background: transparent;
+
+    border: none;
+
+    outline: none;
+
+    box-shadow: none;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 14px;
+
+    color: #222;
+
+}
+
+.buscar-page #busqueda::placeholder {
+
+    color: #999;
+
+    font-size: 13px;
+
+}
+
+
+/* =========================================
+   BOTÓN BUSCAR
+========================================= */
+
+.buscar-page .buscar-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    flex-shrink: 0;
+
+    padding: 15px 25px;
+
+    margin: 0;
+
+    background: var(--buscar-dorado);
+
+    color: var(--buscar-negro);
+
+    border: none;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+
+}
+
+.buscar-page .buscar-btn:hover {
+
+    background: #E8B631;
+
+    box-shadow: 0 5px 15px #F5C54240;
+
+}
+
+.buscar-page .buscar-btn:active {
+
+    transform: scale(0.97);
+
+}
+
+
+/* =========================================
+   SUGERENCIAS DE BÚSQUEDA
+========================================= */
+
+.buscar-page .buscar-sugerencias {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 22px;
+
+}
+
+.buscar-page .buscar-sugerencias > span {
+
+    font-size: 11px;
+
+    color: #B9AB92;
+
+}
+
+.buscar-page .sugerencia {
+
+    padding: 7px 15px;
+
+    margin: 0;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    border: 1px solid rgba(212, 180, 119, 0.30);
+
+    border-radius: 30px;
+
+    color: #E8D3A0;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+
+}
+
+.buscar-page .sugerencia:hover {
+
+    background: var(--buscar-dorado);
+
+    color: #111;
+
+    border-color: var(--buscar-dorado);
+
+}
+
+
+/* =========================================
+   SECCIÓN DE RESULTADOS
+========================================= */
+
+.buscar-page .buscar-resultados {
+
+    min-height: 350px;
+
+    padding: 50px 0 65px;
+
+}
+
+.buscar-page .resultados-encabezado {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    margin-bottom: 30px;
+
+}
+
+.buscar-page .resultados-etiqueta {
+
+    color: #947026;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    letter-spacing: 2px;
+
+}
+
+.buscar-page .resultados-etiqueta i {
+
+    margin-right: 5px;
+
+}
+
+.buscar-page .resultados-encabezado h2 {
+
+    font-family: 'Cinzel', serif;
+
+    font-size: clamp(24px, 4vw, 32px);
+
+    font-weight: 700;
+
+    color: #111;
+
+    text-align: left;
+
+    margin: 12px 0;
+
+}
+
+.buscar-page .resultados-encabezado p {
+
+    color: var(--buscar-gris);
+
+    font-size: 13px;
+
+    margin: 0;
+
+}
+
+
+/* Botón ver catálogo */
+
+.buscar-page .btn-ver-catalogo {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 12px 18px;
+
+    border: 1px solid #DDD;
+
+    border-radius: 8px;
+
+    background: white;
+
+    color: #444;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    transition: 0.3s ease;
+
+}
+
+.buscar-page .btn-ver-catalogo:hover {
+
+    color: #947026;
+
+    border-color: var(--buscar-oro);
+
+    background: #FFFCF4;
+
+}
+
+
+/* =========================================
+   GRID DE RESULTADOS
+========================================= */
+
+.buscar-page #resultado {
+
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(min(100%, 230px), 1fr)
+    );
+
+    align-items: stretch;
+
+    gap: 25px;
+
+    width: 100%;
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+
+/* =========================================
+   ESTADO VACÍO
+========================================= */
+
+.buscar-page .buscar-estado-vacio {
+
+    grid-column: 1 / -1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 50px 25px;
+
+    background: white;
+
+    border: 1px dashed #D9D3C6;
+
+    border-radius: 15px;
+
+    text-align: center;
+
+}
+
+.buscar-page .estado-icono {
+
+    width: 85px;
+
+    height: 85px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background: #FFF5D8;
+
+    color: #A47A23;
+
+    border-radius: 50%;
+
+    font-size: 35px;
+
+    margin-bottom: 25px;
+
+}
+
+.buscar-page .buscar-estado-vacio h3 {
+
+    font-family: 'Cinzel', serif;
+
+    font-size: 22px;
+
+    font-weight: 600;
+
+    color: #222;
+
+    margin-bottom: 15px;
+
+}
+
+.buscar-page .buscar-estado-vacio p {
+
+    max-width: 450px;
+
+    color: #777;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    margin: 0;
+
+}
+
+.buscar-page .estado-ornamento {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-top: 25px;
+
+    color: var(--buscar-oro);
+
+}
+
+.buscar-page .estado-ornamento span {
+
+    width: 45px;
+
+    height: 1px;
+
+    background: #D4B477;
+
+}
+
+
+/* =========================================
+   TARJETAS DE LIBROS
+========================================= */
+
+.buscar-page #resultado .card,
+.buscar-page #resultado .libro-card,
+.buscar-page #resultado .resultado-libro {
+
+    display: flex;
+
+    flex-direction: column;
+
+    height: 100%;
+
+    background: white;
+
+    border: 1px solid #E5E5E5;
+
+    border-radius: 14px;
+
+    padding: 20px;
+
+    overflow: hidden;
+
+    box-shadow: 0 4px 15px #00000006;
+
+    transition: 0.3s ease;
+
+}
+
+.buscar-page #resultado .card:hover,
+.buscar-page #resultado .libro-card:hover,
+.buscar-page #resultado .resultado-libro:hover {
+
+    transform: translateY(-5px);
+
+    border-color: #D4B477;
+
+    box-shadow: 0 10px 30px #00000010;
+
+}
+
+
+/* Portadas */
+
+.buscar-page #resultado img {
+
+    display: block;
+
+    width: 100%;
+
+    height: 250px;
+
+    padding: 12px;
+
+    object-fit: contain;
+
+    background: #F5F2EA;
+
+    border-radius: 8px;
+
+    margin-bottom: 18px;
+
+}
+
+
+/* Títulos */
+
+.buscar-page #resultado .card h3,
+.buscar-page #resultado .card h5,
+.buscar-page #resultado .libro-card h3,
+.buscar-page #resultado .resultado-libro h3 {
+
+    font-family: 'Cinzel', serif;
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    color: #222;
+
+    line-height: 1.5;
+
+    margin-bottom: 10px;
+
+}
+
+
+/* Información del libro */
+
+.buscar-page #resultado .autor {
+
+    color: #888;
+
+    font-size: 12px;
+
+    margin-bottom: 12px;
+
+}
+
+.buscar-page #resultado .precio {
+
+    font-size: 22px;
+
+    font-weight: 600;
+
+    color: #947026;
+
+    margin-bottom: 15px;
+
+}
+
+
+/* Botones de las tarjetas */
+
+.buscar-page #resultado .btn-comprar,
+.buscar-page #resultado .btn-detalle,
+.buscar-page #resultado .btn-warning {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 100%;
+
+    padding: 12px;
+
+    margin-top: auto;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: var(--buscar-dorado);
+
+    color: #111;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: 0.3s ease;
+
+}
+
+.buscar-page #resultado .btn-comprar:hover,
+.buscar-page #resultado .btn-detalle:hover,
+.buscar-page #resultado .btn-warning:hover {
+
+    background: #E8B631;
+
+}
+
+
+/* Mensajes sin resultados */
+
+.buscar-page #resultado > p,
+.buscar-page #resultado > .alert {
+
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+}
+
+
+/* =========================================
+   ANIMACIÓN DE ENTRADA
+========================================= */
+
+@keyframes buscarEntrada {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(15px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 767px) {
+
+    .buscar-page .buscar-hero {
+
+        padding: 45px 15px;
+
+    }
+
+    .buscar-page .buscar-etiqueta {
+
+        font-size: 9px;
+
+        letter-spacing: 2px;
+
+    }
+
+    .buscar-page .buscar-hero h1 {
+
+        font-size: 30px;
+
+    }
+
+    .buscar-page .buscar-hero p {
+
+        font-size: 12px;
+
+    }
+
+    .buscar-page .buscar-input-container {
+
+        gap: 8px;
+
+        padding-left: 12px;
+
+    }
+
+    .buscar-page .buscar-icono {
+
+        font-size: 17px;
+
+    }
+
+    .buscar-page #busqueda {
+
+        font-size: 12px;
+
+    }
+
+    .buscar-page #busqueda::placeholder {
+
+        font-size: 11px;
+
+    }
+
+    .buscar-page .buscar-btn {
+
+        padding: 15px;
+
+        font-size: 12px;
+
+    }
+
+    .buscar-page .buscar-btn i {
+
+        display: none;
+
+    }
+
+    .buscar-page .buscar-resultados {
+
+        padding: 35px 0;
+
+    }
+
+    .buscar-page .resultados-encabezado h2 {
+
+        font-size: 24px;
+
+    }
+
+    .buscar-page .btn-ver-catalogo {
+
+        width: 100%;
+
+    }
+
+    .buscar-page .buscar-estado-vacio {
+
+        padding: 35px 20px;
+
+    }
+
+    .buscar-page .buscar-estado-vacio h3 {
+
+        font-size: 18px;
+
+    }
+
+    .buscar-page #resultado {
+
+        gap: 15px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .buscar-page *,
+    .buscar-page *::before,
+    .buscar-page *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+}
