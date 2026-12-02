@@ -1,23 +1,11 @@
 /* =====================================================================
-   sw.js  —  Service Worker de Librería Fantasy
-   ---------------------------------------------------------------------
-   · Caché ESTÁTICO  : recursos esenciales (páginas, CSS, JS, CDN, imágenes base)
-                       se descargan al instalar el Service Worker.
-   · Caché DINÁMICO  : recursos que se consultan durante el uso
-                       (portadas, fuentes, respuestas GET de la API, Open Library).
-   · Estrategias:
-       - Páginas, CSS y JS propios ..... caché primero, se actualiza en segundo plano
-       - API (GET) ..................... red primero, si falla -> caché
-       - Imágenes y fuentes ............ caché primero, si no -> red (y se guarda)
-       - POST / PUT / DELETE ........... nunca se cachean (la cola offline vive en IndexedDB)
-   · Background Sync: al recuperar conexión avisa a las páginas abiertas
-     para que envíen las operaciones pendientes.
-   ===================================================================== */
+  sw.js  —  Service Worker de Librería Fantasy
+===================================================================== */
 
-const VERSION = "v4"; // v4: sin cámara ni micrófono
+const VERSION = "v4";
 const CACHE_ESTATICO = `fantasy-estatico-${VERSION}`;
 const CACHE_DINAMICO = `fantasy-dinamico-${VERSION}`;
-const LIMITE_DINAMICO = 120;           // máximo de entradas en el caché dinámico
+const LIMITE_DINAMICO = 120;
 const ORIGEN_API = "https://localhost:44367";
 
 /* ---------- Recursos esenciales (rutas relativas a este archivo) ---------- */

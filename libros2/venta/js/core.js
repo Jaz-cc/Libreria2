@@ -1,13 +1,6 @@
 /* =====================================================================
-   core.js  —  Utilidades compartidas para generar vistas en el cliente
-   ---------------------------------------------------------------------
-   - App.api(...)      : peticiones asíncronas (fetch) con token JWT
-   - App.el(...)       : crea elementos del DOM de forma segura
-   - App.toast(...)    : notificaciones sin recargar la página
-   - App.skeleton(...) : estado de "cargando" mientras llega la respuesta
-   - App.moneda(...)   : formato de precios en MXN
-   Se carga ANTES que los demás scripts de cada página.
-   ===================================================================== */
+  core.js  —  Utilidades compartidas para generar vistas en el cliente
+  ===================================================================== */
 (function () {
   "use strict";
 
@@ -171,7 +164,6 @@
       '<text x="100" y="150" font-family="serif" font-size="18" fill="#B58B35" text-anchor="middle">Sin portada</text></svg>');
 
   // Portadas subidas al servidor ("/uploads/x.jpg") se piden a la API;
-  // las antiguas (solo nombre de archivo) siguen en la carpeta local "imagenes".
   function rutaPortada(nombreImagen) {
     if (!nombreImagen) return PORTADA_VACIA;
     if (/^https?:\/\//.test(nombreImagen)) return nombreImagen;
@@ -300,7 +292,7 @@
      FUNCIONAMIENTO OFFLINE
      ===================================================================== */
 
-  /* ---------- Registro del Service Worker (sw.js, misma carpeta) ---------- */
+  /* ---------- Registro del Service Worker (sw.js) ---------- */
   function registrarServiceWorker() {
     if (!("serviceWorker" in navigator)) return;
     navigator.serviceWorker.register("sw.js")
